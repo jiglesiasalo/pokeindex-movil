@@ -645,7 +645,7 @@ body.lp-on main{padding-top:8px}
 .lp-hero{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
 .lp-hero .lp-logo{margin:0;flex:0 0 auto}
 .lp-hero .lp-logo video{width:104px}
-.lp-tt{min-width:0;padding-top:30px}
+.lp-tt{min-width:0}
 .lp-kick{font:800 9.5px 'Plus Jakarta Sans','Manrope',sans-serif;letter-spacing:.24em;color:var(--lpg)}
 .lp-tt h1{margin:5px 0 0;font:800 23px/1.08 'Outfit','Manrope',sans-serif;letter-spacing:-.01em;color:#f4efe4}
 .lp-tt h1 span{color:var(--lpg)}
@@ -1802,6 +1802,8 @@ home=function(v){lpSyncSel();setHead('Inicio','Guardado en el PC el '+when(D.at)
   {const q=el('button','qz-go');q.type='button';q.innerHTML='<i></i><span><b>¿Quién es ese Pokémon?</b><small>Adivina con tus propias cartas</small></span><em>Jugar ›</em>';q.onclick=()=>go(x=>quizView(x));v.appendChild(q)}
   v.appendChild(el('div','foot','Solo consulta · los cambios se hacen en el ordenador'))};
 {const _rL=render;render=function(){document.body.classList.remove('lp-on');_rL()}}
+/* v219 · sin el botón de idioma: siempre todos los idiomas */
+langChip=function(){const b=document.getElementById('langChip');if(b)b.remove();if(LANG){LANG='';LS.set('pi-movil-lang','')}};
 
 /* ---------- arranque ---------- */
 (async()=>{try{META=await getMeta()}catch(e){$('#perr').textContent=e.message;$('#lf').classList.add('hide');return}
