@@ -1713,6 +1713,15 @@ function lpRarView(v){setHead('Tus rarezas','Cartas de '+(lpMain()||{name:''}).n
   const sm=lpSum(A,[d[1],`${A.length} ${A.length===1?'carta':'cartas'}`]);sm.firstChild.classList.add('rr');sm.style.setProperty('--rc',d[2]);v.appendChild(sm);
   v.appendChild(lpRows(A,{empty:'Importa tu cartera de Collect Holo con «Refresh prices» en el ordenador para ver tus rarezas.'}))}
 function lpListView(v,title,sub,A,opt){setHead(title,sub,true);v.appendChild(lpSum(A,['Cartas',String(A.length)]));v.appendChild(lpRows(A,{rank:false,...(opt||{})}))}
+let LP_BF='all';
+const lpPlace=c=>c.bp==='Buyee'?'buyee':'cm';
+function lpBuyView(v,A0){setHead('Compradas','Pendientes de recibir',true);
+  const seg=el('div','lp-seg');[['all','Ambas'],['cm','Cardmarket'],['buyee','Buyee']].forEach(([k,t])=>{const n=k==='all'?A0.length:A0.filter(x=>lpPlace(x.c)===k).length;
+    const b=el('button',LP_BF===k?'on':'',`${t} · ${n}`);b.type='button';b.onclick=()=>{LP_BF=k;const y=scrollY;render();scrollTo(0,Math.min(y,0))};seg.appendChild(b)});
+  const tools=el('div','lp-tools');tools.appendChild(seg);v.appendChild(tools);
+  const A=lpSort(A0.filter(x=>LP_BF==='all'||lpPlace(x.c)===LP_BF),'val');
+  v.appendChild(lpSum(A,['Cartas',String(A.length)]));
+  v.appendChild(lpRows(A,{rank:false,empty:LP_BF==='buyee'?'No tienes cartas de Buyee pendientes de recibir.':'No tienes cartas de Cardmarket pendientes de recibir.'}))}
 function lpProgView(v){const mb=lpMain();if(!mb)return;setHead('Progreso',mb.name+' · por región',true);const G=[];
   for(let sp=0;sp*2<mb.pages.length;sp++){const ps=[sp*2,sp*2+1].filter(p=>p>0&&mb.pages[p]);if(!ps.length)continue;const t=mb.titles[sp]||`Hojas ${sp*2+1}–${sp*2+2}`;
     let o=G.find(x=>x.t===t);if(!o){o={t,sp,n:0,g:0,col:mb.colors[sp]||LP_GOLD,k:0};G.push(o)}o.k++;
@@ -1794,6 +1803,7 @@ home=function(v){lpSyncSel();setHead('Inicio','Guardado en el PC el '+when(D.at)
       ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>'};
     const byT=by.reduce((t,x)=>t+(num(x.c.pp)||0),0);
     if(bu.length)row('buy',IC.truck,`${bu.length} ${bu.length===1?'carta comprada':'cartas compradas'}`,'Márcalas como «La tengo» al recibirlas',bu,'Compradas','Pendientes de recibir');
+    {const r=c.querySelector('.lp-pr.buy');if(r)r.onclick=()=>go(x=>lpBuyView(x,bu))}
     row('buyee',IC.box,by.length?`${by.length} ${by.length===1?'carta comprada':'cartas compradas'} en Buyee`:'Ninguna carta comprada en Buyee',by.length?`${eur(byT)} invertidos`:'Aparecerán al poner «Buyee» en «Dónde la compraste»',by,'En Buyee','Cartas compradas en Buyee');
     if(stl.length)row('gold',IC.tag,`${stl.length} ${stl.length===1?'precio':'precios'} sin actualizar`,'Refresh prices en el ordenador',stl,'Sin actualizar','Precios de hace más de 30 días');
     else row('ok',IC.ok,'Precios al día','Todos actualizados en los últimos 30 días',[],'','');
