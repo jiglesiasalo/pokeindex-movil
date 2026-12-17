@@ -1001,12 +1001,14 @@ const _binder=binder;binder=function(v,b){_binder(v,b);const hd=el('div','bhead'
   const s=stats(b),t=el('div','bhead-t');t.append(el('b',null,eur(s.v)),el('small',null,`${s.g} de ${s.n} cartas`));hd.appendChild(t);v.prepend(hd);partsRun('motas',b.fc||'#ffcb05')};
 /* ---- doble página como en el PC (en horizontal, lado a lado) y pasar deslizando ---- */
 const LAYC={g43:4,g33:3,g22:2,tl33:3};
+/* v221 · hojas sin cartas (portada / contraportada) */
+function mobOff(b,p){if(p===0)return true;const t=(Array.isArray(b.spt)&&b.spt[Math.floor(p/2)])||'normal';return t==='portada'?p%2===0:t==='contra'?p%2===1:false}
 function spreadCount(b){return Math.floor(b.pages.length/2)}
 spread=function(v,b,sp,dir){document.body.classList.add('in-spread');const name=b.titles[sp]||`Hojas ${sp*2+1}–${sp*2+2}`;setHead(name,b.name+` · ${sp+1} de ${spreadCount(b)}`,true);
   const col=(b.colors[sp]||'#ffcb05');partsRun(partKind(name),col);
   const L=[];[sp*2,sp*2+1].forEach(q=>{if(q>0&&b.pages[q])b.pages[q].forEach((cc,ii)=>{if(cc&&langOk(cc))L.push({b,p:q,i:ii,c:cc})})});
   const wrap=el('div','bnd'+(dir?' in'+dir:''));wrap.dataset.fin=b.fin||'cuero';if(b.fc)wrap.style.setProperty('--fc',b.fc);wrap.style.setProperty('--cols',LAYC[b.lay]||4);wrap.style.setProperty('--rc',col);
-  [sp*2,sp*2+1].forEach(p=>{const pg=el('div','bpage');if(p<1||!b.pages[p]){pg.classList.add('cover-pg');if(p===0){const cv=coverEl(b);cv.classList.add('inner');pg.appendChild(cv)}wrap.appendChild(pg);return}
+  [sp*2,sp*2+1].forEach(p=>{const pg=el('div','bpage');if(p<1||!b.pages[p]||mobOff(b,p)){pg.classList.add('cover-pg');if(mobOff(b,p)){const cv=coverEl(b);cv.classList.add('inner');pg.appendChild(cv)}wrap.appendChild(pg);return}
     pg.appendChild(el('span','bpage-n','Hoja '+(p+1)));const g=el('div','grid bgrid');b.pages[p].forEach((c,i)=>{const s=slotEl({b,p,i,c},L);if(c&&!langOk(c))s.classList.add('dim');g.appendChild(s)});pg.appendChild(g);wrap.appendChild(pg)});
   v.appendChild(wrap);
   const nav=el('div','bnav');const pv=el('button',null,'‹ Anterior'),nx=el('button',null,'Siguiente ›');pv.disabled=sp===0;nx.disabled=sp>=spreadCount(b)-1;
@@ -1240,7 +1242,7 @@ matchMedia('(orientation:landscape)').addEventListener('change',e=>{
 /* ---- álbum ---- */
 function albList(b,sp){const L=[];[sp*2,sp*2+1].forEach(q=>{if(q>0&&b.pages[q])b.pages[q].forEach((cc,ii)=>{if(cc&&langOk(cc))L.push({b,p:q,i:ii,c:cc})})});return L}
 function albPage(b,p,L){const pg=el('div','alb-page');
-  if(p===0){pg.classList.add('cover');const cv=coverEl(b);cv.classList.add('inner');pg.appendChild(cv);return pg}
+  if(mobOff(b,p)){pg.classList.add('cover');const cv=coverEl(b);cv.classList.add('inner');pg.appendChild(cv);return pg}
   if(!b.pages[p]){pg.classList.add('blank');return pg}
   const g=el('div','alb-grid');b.pages[p].forEach((c,i)=>{const s=slotEl({b,p,i,c},L);if(c&&!langOk(c))s.classList.add('dim');const im=s.querySelector('img');if(im){im.loading='eager';if(c)albHi(im,c)}g.appendChild(s)});
   pg.append(g,el('span','alb-pn',String(p+1)));if(p%2===1&&spDone(b,(p-1)/2))pg.appendChild(stampEl(b,(p-1)/2));return pg}
