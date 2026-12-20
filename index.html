@@ -760,6 +760,9 @@ button.lp-c:active{transform:scale(.99)}
 @media (max-width:380px){.lp-jr{grid-template-columns:16px 20px minmax(0,1fr) 68px 50px}}
 .lp-k>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:380px){.lp-jr{grid-template-columns:16px 20px minmax(0,1fr) 62px 46px}.lp-jr strong{font-size:12px}.lp-jr span:last-child{font-size:10.5px}}
+/* v225 · cartas sin foto: dorso de PokeIndex */
+.slot .nm{background:radial-gradient(ellipse at 50% 35%,#2a2620,#111014 72%);border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.4);color:#ece9e2!important;font-weight:800!important;line-height:1.2}
+.slot .nm::before{content:"";position:absolute;inset:4px;border:1px dashed rgba(233,196,106,.25);border-radius:4px;pointer-events:none}
 </style></head>
 <body>
 <div id="lock">
@@ -1658,7 +1661,7 @@ function spineOpen(sp,b){if(REDUCED||document.querySelector('.ob-ov')||sp._busy)
 
 /* ===================== v218 · Inicio del móvil con el formato de la página de inicio del ordenador ===================== */
 const LP_GOLD='#E9C46A';
-const LP_RAR=[['SAR','Special Art Rare','#E9C46A'],['AR','Art Rare','#5fd08a'],['MA','Mega Attack Rare','#e0566b'],['CSR','Character Super Rare','#c77dd9'],['CHR','Character Rare','#e3a1d6'],['UR','Ultra Rare','#f0b44c'],['SR','Super Rare','#c9ced6'],['RRR','Triple Rare','#9ec2ff'],['RR','Double Rare','#7fb0ff'],['AA','Alternate Art','#4fc3c7'],['PROMO','Promos','#d7835b'],['OTRAS','Otras rarezas','#8b857a']];
+const LP_RAR=[['SAR','Special Art Rare','#E9C46A'],['HR','Hyper Rare','#f7d36a'],['AR','Art Rare','#5fd08a'],['MA','Mega Attack Rare','#e0566b'],['CSR','Character Super Rare','#c77dd9'],['CHR','Character Rare','#e3a1d6'],['UR','Ultra Rare','#f0b44c'],['RNB','Rainbow Rare','#c9a0ff'],['SR','Super Rare','#c9ced6'],['RRR','Triple Rare','#9ec2ff'],['RR','Double Rare','#7fb0ff'],['AA','Alternate Art','#4fc3c7'],['HVM','Holo VMAX','#a98be0'],['HV','Holo V','#8fb3d9'],['RH','Rare Holo','#b7c3cf'],['CLC','Classic Collection','#d9b26a'],['PROMO','Promos','#d7835b'],['R','Rare','#a8a196'],['U','Uncommon','#8f9a86'],['OTRAS','Otras rarezas','#8b857a']];
 const LP_SHORT={SAR:'Special Art',AR:'Art Rare',MA:'Mega Attack',CSR:'Char. Super',CHR:'Character',UR:'Ultra Rare',SR:'Super Rare',RRR:'Triple',RR:'Doble',AA:'Alt. Art',PROMO:'Promos',OTRAS:'Otras'};
 const lpNm=n=>String(n||'Carta').replace(/\s*\(.*\)\s*$/,'');
 const lpCode=n=>{const m=String(n||'').match(/\(([^)]*)\)\s*$/);return m?m[1]:''};
@@ -1711,7 +1714,7 @@ function lpRarView(v){setHead('Tus rarezas','Cartas de '+(lpMain()||{name:''}).n
     b.append(el('i',null,k),el('span',null,String(L.filter(x=>x.rar===k).length)));b.onclick=()=>{LP_RCUR=k;const y=scrollY;render();scrollTo(0,y)};tabs.appendChild(b)});v.appendChild(tabs);
   setTimeout(()=>{const on=tabs.querySelector('.on');if(on)tabs.scrollLeft=on.offsetLeft-tabs.clientWidth/2+on.clientWidth/2},0);
   const tools=el('div','lp-tools');tools.appendChild(lpSortSeg(LP_RBY,k=>{LP_RBY=k;render()}));v.appendChild(tools);
-  const d=LP_RAR.find(y=>y[0]===LP_RCUR)||LP_RAR[11];const A=lpSort(L.filter(x=>x.rar===LP_RCUR),LP_RBY);
+  const d=LP_RAR.find(y=>y[0]===LP_RCUR)||LP_RAR[LP_RAR.length-1];const A=lpSort(L.filter(x=>x.rar===LP_RCUR),LP_RBY);
   const sm=lpSum(A,[d[1],`${A.length} ${A.length===1?'carta':'cartas'}`]);sm.firstChild.classList.add('rr');sm.style.setProperty('--rc',d[2]);v.appendChild(sm);
   v.appendChild(lpRows(A,{empty:'Importa tu cartera de Collect Holo con «Refresh prices» en el ordenador para ver tus rarezas.'}))}
 function lpListView(v,title,sub,A,opt){setHead(title,sub,true);v.appendChild(lpSum(A,['Cartas',String(A.length)]));v.appendChild(lpRows(A,{rank:false,...(opt||{})}))}
@@ -1816,6 +1819,11 @@ home=function(v){lpSyncSel();setHead('Inicio','Guardado en el PC el '+when(D.at)
 {const _rL=render;render=function(){document.body.classList.remove('lp-on');_rL()}}
 /* v219 · sin el botón de idioma: siempre todos los idiomas */
 langChip=function(){const b=document.getElementById('langChip');if(b)b.remove();if(LANG){LANG='';LS.set('pi-movil-lang','')}};
+/* v225 · si una foto de carta no carga, sale el dorso de PokeIndex con el nombre */
+addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.piback)return;const s=im.closest('.slot,.t10-ph,.rk-ph,.lp-th,.lp-jph,.lp-jth');if(!s)return;
+  im.dataset.piback='1';const x=String(im.alt||s.getAttribute('aria-label')||'').replace(/[&<>"]/g,'');const nm=x.replace(/\s*\(.*\)\s*$/,'');
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="419" viewBox="0 0 300 419"><defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#2c2720"/><stop offset="1" stop-color="#111014"/></radialGradient></defs><rect width="300" height="419" rx="16" fill="url(#g)"/><rect x="5" y="5" width="290" height="409" rx="13" fill="none" stroke="#E9C46A" stroke-opacity=".45" stroke-width="3"/><rect x="16" y="16" width="268" height="387" rx="9" fill="none" stroke="#E9C46A" stroke-opacity=".22" stroke-width="2" stroke-dasharray="7 6"/><circle cx="150" cy="190" r="40" fill="none" stroke="#E9C46A" stroke-opacity=".5" stroke-width="3"/><text x="150" y="290" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="24" fill="#f1ece2">${nm.slice(0,18)}</text></svg>`;
+  im.removeAttribute('srcset');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)},true);
 
 /* ---------- arranque ---------- */
 (async()=>{try{META=await getMeta()}catch(e){$('#perr').textContent=e.message;$('#lf').classList.add('hide');return}
