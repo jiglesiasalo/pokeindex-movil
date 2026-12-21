@@ -48,7 +48,21 @@ button{font:inherit;cursor:pointer}
 .ja{font-size:12px;color:var(--mut);margin-top:4px}
 [hidden]{display:none!important}
 .nores{padding:10px 12px;border-radius:12px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.3);font-size:13px;margin-top:10px}
-</style></head><body>
+</style><style>/* v251 · dentro de la app, el escáner con el estilo de PokeIndex */
+html.in-app,html.in-app body{background:#0b0c10;font-family:'Plus Jakarta Sans','Manrope',system-ui,sans-serif}
+html.in-app body{padding-top:6px}
+html.in-app header{display:none}
+html.in-app .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.08);border-radius:18px}
+html.in-app .card h3{font-family:'Outfit','Manrope',sans-serif;letter-spacing:.2em;color:#d9d2c3}
+html.in-app input,html.in-app select{background:#121318;border-color:rgba(255,255,255,.1);border-radius:12px}
+html.in-app input:focus,html.in-app select:focus{border-color:rgba(233,196,106,.7);box-shadow:0 0 0 3px rgba(233,196,106,.15)}
+html.in-app .big{background:linear-gradient(180deg,#FFD84A,#F2B90C);box-shadow:0 8px 24px rgba(255,203,5,.25),inset 0 1px 0 rgba(255,255,255,.5);font-family:'Outfit','Manrope',sans-serif;letter-spacing:.02em}
+html.in-app .btn{background:#23211c;border-color:rgba(233,196,106,.35);color:#FFE27A;border-radius:12px}
+html.in-app .btn.gold{background:#FFCB05;color:#141214}
+html.in-app .big:active,html.in-app .btn:active{transform:scale(.97)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head><body>
 <header><a href="./" class="pi-back" aria-label="Volver a PokeIndex móvil">‹</a><img id="logo" alt="" src="icon-192.png"><div><b>PokeIndex · Escáner</b><small id="conn">Preparando…</small></div><i class="dot" id="dot"></i></header>
 
 <section class="card" id="cfg">
