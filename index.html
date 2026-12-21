@@ -966,6 +966,53 @@ html.hz .qz-say{font-size:16px}
 html.hz .qz-card{padding:6px 8px;gap:10px}html.hz .qz-card img{width:38px}
 html.hz .qz-card b{font-size:12.5px}html.hz .qz-card small{font-size:11px}
 html.hz .qz-next{padding:9px;font-size:13.5px}
+
+/* v249 · ronda 1 del móvil */
+.nv-bar{position:fixed;left:0;right:0;top:0;height:3px;z-index:600;pointer-events:none}.nv-bar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#c9962a,#FFE27A);box-shadow:0 0 8px rgba(255,203,5,.6);transition:width .25s}
+.nv-bar.done{opacity:0;transition:opacity .4s}
+.nv-sen{height:1px}
+/* índice en el álbum */
+.nv-ixb{flex:0 0 auto;display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(233,196,106,.4);background:rgba(22,23,28,.85);color:#FFE27A;font:800 12px 'Plus Jakarta Sans','Manrope',sans-serif}
+.nv-ixb svg{width:16px;height:16px}
+.nv-ix{position:absolute;left:0;top:0;bottom:0;z-index:40;width:min(300px,78vw);overflow:auto;padding:12px 10px calc(12px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:rgba(12,12,15,.97);border-right:1px solid rgba(233,196,106,.25);box-shadow:20px 0 40px rgba(0,0,0,.6);transform:translateX(-105%);transition:transform .25s ease}
+.nv-ix.open{transform:none}
+.nv-ixh{font:800 11px 'Outfit','Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#E9C46A;margin:2px 4px 8px}
+.nv-ixg{font:800 9.5px 'Outfit','Manrope',sans-serif;letter-spacing:.18em;color:#7d7566;margin:10px 4px 4px}
+.nv-ixr{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:7px 8px 9px;margin:0 0 3px;border:0;border-radius:10px;background:transparent;color:#f1ece2;text-align:left}
+.nv-ixr.on{background:rgba(233,196,106,.12);box-shadow:inset 0 0 0 1px rgba(233,196,106,.35)}
+.nv-ixr .nv-cr{width:22px;height:22px}.nv-ixr .nv-cr b{font-size:8.5px}
+.nv-ixr div{display:flex;flex-direction:column;min-width:0}.nv-ixr b{font:800 12.5px 'Plus Jakarta Sans','Manrope',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nv-ixr small{font-size:10.5px;color:#9a917f}
+.nv-ixr .v{align-items:flex-end}.nv-ixr .v b{font-size:11.5px}.nv-ixr .v small{color:#f3dfa6}
+.nv-ixr .pb{position:absolute;left:40px;right:8px;bottom:3px;height:2px;background:rgba(255,255,255,.08);border-radius:2px}.nv-ixr .pb i{display:block;height:100%;background:#E9C46A;border-radius:2px}
+/* huella de la app */
+.nv-lock{position:fixed;inset:0;z-index:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at 50% 40%,#1d1a15,#0b0c10 70%);color:#f1ece2}
+.nv-lock .fp{font-size:56px;color:#E9C46A}.nv-lock b{font:800 22px 'Outfit','Manrope',sans-serif}.nv-lock small{color:#9a917f}
+/* iconos propios de la barra */
+nav button i svg{width:22px;height:22px;display:block}
+nav button i[data-nv]{display:grid;place-items:center;height:24px}
+nav button{position:relative}
+nav button.on::after{content:"";position:absolute;left:50%;top:4px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:#FFCB05;box-shadow:0 0 8px rgba(255,203,5,.6)}
+html.hz nav button.on::after{left:2px;top:50%;width:3px;height:22px;margin:-11px 0 0}
+/* céntimos en pequeño */
+.nv-dec{font-size:.55em;vertical-align:.62em;margin-left:1px;letter-spacing:0}
+.nv-eur{font-size:.5em;margin-left:.18em;opacity:.8;vertical-align:.1em}
+.lp-big,.lp-mid,.hz-sc b{font-variant-numeric:tabular-nums}
+/* chapas con acabado */
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i{position:relative;overflow:hidden}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i:is([data-rr="SAR"],[data-rr="UR"]){color:#3a2a05;background:linear-gradient(135deg,#f8e39a,#d6a93a 45%,#fff3c4 55%,#c8962a)}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i[data-rr="UR"]{background:linear-gradient(135deg,#ffe9a8,#e7b84a 50%,#ffd36b)}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i[data-rr="HR"]{color:#3a2a05;background:linear-gradient(135deg,#fff1b8,#e3b23c 40%,#fff6d0 52%,#d39b25 70%,#ffe08a)}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i[data-rr="AR"]{color:#103a24;background:linear-gradient(135deg,#9df0c0,#7fd8f0 35%,#d6a3ff 65%,#9df0c0)}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i[data-rr="SR"]{color:#20232a;background:linear-gradient(135deg,#f2f4f7,#a9b0bb 45%,#ffffff 55%,#9aa2ad)}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i[data-rr="RNB"]{color:#2a1840;background:linear-gradient(120deg,#ffb3c7,#ffe39a 25%,#a8f0c6 50%,#9fd4ff 72%,#d6b0ff)}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i:is([data-rr="MA"],[data-rr="CSR"],[data-rr="CHR"],[data-rr="RRR"],[data-rr="RR"],[data-rr="AA"],[data-rr="PROMO"],[data-rr="HVM"],[data-rr="HV"],[data-rr="RH"],[data-rr="CLC"],[data-rr="R"],[data-rr="U"]){color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 82%,#fff),color-mix(in srgb,var(--rc) 78%,#000))}
+:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i:is([data-rr="SAR"],[data-rr="HR"],[data-rr="SR"],[data-rr="AR"],[data-rr="UR"],[data-rr="RNB"],[data-rr="RH"],[data-rr="HV"],[data-rr="HVM"])::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:nvShine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes nvShine{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){:is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i::before{animation:none}}
+.nv-grr>i::before{animation:none!important}
+/* escudos en las listas */
+.lp-tx small.nv-crs{display:flex;align-items:center;gap:5px}.lp-tx small.nv-crs .nv-cr{width:15px;height:15px}.lp-tx small.nv-crs .nv-cr b{font-size:6.5px}
+.list .row>.nv-cr{width:26px;height:26px;flex:0 0 auto}.list .row>.nv-cr b{font-size:9.5px}
 </style></head>
 <body>
 <div id="lock">
@@ -1070,8 +1117,8 @@ function search(v){setHead('Buscar','Todas tus cartas');
   const box=el('div');v.appendChild(box);
   const draw=()=>{box.innerHTML='';const s=F.q.trim().toLowerCase();const L=allCards().filter(x=>(!F.b||x.b.id===F.b)&&(!F.st||(F.st==='fav'?x.c.fav:x.c.st===F.st))&&(!F.reg||x.c.reg===F.reg)&&(!s||(x.c.n||'').toLowerCase().includes(s)));
     let val=0;L.forEach(x=>{if(x.c.st!=='no-comprada')val+=num(x.c.pc)||0});box.appendChild(el('div','pg',`${L.length} cartas · ${eur(val)}`));
-    const g=el('div','grid auto');L.slice(0,400).forEach(x=>g.appendChild(slotEl(x,L)));box.appendChild(g);if(L.length>400)box.appendChild(el('div','foot','Mostrando 400 · afina la búsqueda'))};
-  q.oninput=()=>{F.q=q.value;draw()};bs.onchange=()=>{F.b=bs.value;draw()};draw()}
+    const g=el('div','grid auto');nvLazyGrid(box,g,L)};
+  q.oninput=()=>{F.q=q.value;nvDeb(draw)};bs.onchange=()=>{F.b=bs.value;draw()};draw()}
 /* ---------- ficha y modo zoom (inclinar con el dedo o moviendo el móvil, pasar de carta) ---------- */
 const HQ={};
 async function hqOf(c){if(!c.hq)return c.imgL||null;if(HQ[c.hq])return HQ[c.hq];
@@ -2217,7 +2264,7 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
-const PI_APPV='13bdd99b4f';
+const PI_APPV='5a9ec4f244';
 function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
   const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
 function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
@@ -2259,8 +2306,120 @@ async function piUpdNow(){if(UPD_NOW)return;UPD_NOW=true;document.querySelectorA
   [...L.querySelectorAll('.row')].forEach(r=>{const b=r.querySelector('b');if(b&&/^Buscar datos nuevos/.test(b.textContent))r.remove()});
   const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Buscar actualizaciones'),el('small',null,'Trae al momento la última versión y los últimos datos del ordenador'));r.appendChild(tx);r.onclick=()=>piUpdNow();L.prepend(r)}}
 
+/* ===================== v249 · ronda 1 de mejoras del móvil ===================== */
+const nvTick=()=>new Promise(r=>setTimeout(r,0));
+/* ---- barra fina de progreso arriba (1) ---- */
+function nvBar(p){let b=document.getElementById('nvBar');if(p===null){if(b){b.classList.add('done');setTimeout(()=>b&&b.remove(),400)}return}
+  if(!b){b=el('div','nv-bar');b.id='nvBar';b.appendChild(el('i'));document.body.appendChild(b)}b.classList.remove('done');b.firstChild.style.width=Math.max(4,Math.min(100,p*100))+'%'}
+async function nvH8(txt){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt)));return [...h.slice(0,8)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* lee un archivo cifrado: primero el guardado en el móvil si su huella coincide; si no, de la red (2) */
+async function nvGetJSON(name,hash,net){const asTxt=async buf=>{const t=new TextDecoder().decode(await dec(buf));if(hash&&await nvH8(t)!==hash)return null;return t};
+  let t=null;if(!net){const r=await cGet('data/'+name);if(r){try{t=await asTxt(await r.arrayBuffer())}catch(e){}}}
+  if(t===null){const r=await fetch('data/'+name+'?v='+(hash||Date.now()),{cache:'no-store'});if(!r.ok)throw new Error('No se pudo descargar '+name);t=await asTxt(await r.arrayBuffer());if(t===null)throw new Error('Los datos se están publicando ahora; prueba en un minuto')}
+  await nvTick();const o=JSON.parse(t);await nvTick();return o}
+const nvSplit=m=>!!(m&&Array.isArray(m.bo)&&m.h&&m.h['dm.bin']);
+/* monta los datos por partes, dejando respirar a la pantalla entre binder y binder */
+async function nvBuild(m,old){const parts=[...m.bo];const tot=parts.length+1+(m.imgs||[]).length;let k=0;const step=()=>nvBar(++k/tot);
+  const same=n=>old&&old.h&&old.h[n]===m.h[n];
+  const dm=await nvGetJSON('dm.bin',m.h['dm.bin'],!same('dm.bin')&&!!old);step();
+  const byName={};if(old&&D&&Array.isArray(old.bo))old.bo.forEach((n,i)=>{if(D.binders[i])byName[n]=D.binders[i]});
+  const binders=[];for(const n of parts){binders.push(same(n)&&byName[n]?byName[n]:await nvGetJSON(n,m.h[n],!!old));step()}
+  return{data:{...dm,binders},step}}
+async function nvImgs(m,old,step,target){for(const f of (m.imgs||[])){if(!(old&&old.h&&old.h[f]===m.h[f])){try{Object.assign(target,await nvGetJSON(f,m.h[f],!!old))}catch(e){}}if(step)step();await nvTick()}}
+{const _la=loadAll;loadAll=async function(){if(!nvSplit(META))return _la.apply(this,arguments);
+  const t=el('div','load','Cargando…');document.body.appendChild(t);
+  try{const {data,step}=await nvBuild(META,null);D=data;show();t.textContent='Imágenes…';await nvImgs(META,null,step,IMG);render()}
+  catch(e){try{t.remove();nvBar(null);return await _la.apply(this,arguments)}catch(e2){alert(e.message||e)}}finally{t.remove();nvBar(null)}}}
+let NV_BUSY=false;
+{const _bg=bgRefresh;bgRefresh=async function(){if(NV_BUSY)return;NV_BUSY=true;try{
+    const r=await fetch('data/meta.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=await r.json();
+    if(META&&m.salt!==META.salt){location.reload();return}
+    if(!nvSplit(m)||!nvSplit(META))return await _bg.apply(this,arguments);
+    const changed=Object.keys(m.h).some(k=>m.h[k]!==META.h[k])||(m.bo||[]).join()!==(META.bo||[]).join()||(m.imgs||[]).join()!==(META.imgs||[]).join();
+    BOOT.fromCache=false;if(!changed)return;const old=META;
+    const {data,step}=await nvBuild(m,old);const nI={...IMG};await nvImgs(m,old,step,nI);META=m;D=data;IMG=nI;
+    if(!stack.length&&!ALB&&!document.getElementById('sheet')&&tab==='home'){const y=scrollY;render();scrollTo(0,y)}
+  }catch(e){}finally{NV_BUSY=false;nvBar(null)}}}
+refreshData=async function(){const before=META&&META.h?JSON.stringify(META.h):'';await bgRefresh();stack=[];render();scrollTo(0,0);return META&&JSON.stringify(META.h)===before?'Ya tienes lo último':'Actualizado ✓'};
+
+/* ---- buscador: solo lo que se ve, sin límite (3) ---- */
+function nvLazyGrid(box,g,L){box.appendChild(g);let i=0;const N=48;const sen=el('div','nv-sen');
+  const more=()=>{const end=Math.min(L.length,i+N);for(;i<end;i++)g.appendChild(slotEl(L[i],L));if(i>=L.length){sen.remove();io&&io.disconnect()}};
+  let io=null;more();if(i<L.length){box.appendChild(sen);io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{rootMargin:'800px'});io.observe(sen)}}
+let NV_QT=0;const nvDeb=f=>{clearTimeout(NV_QT);NV_QT=setTimeout(f,150)};
+
+/* ---- fotos que no se borran solas (4) ---- */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+async function nvPhotoUse(){let n=0,unused=[];try{const c=await caches.open('pi-movil-1');const keys=await c.keys();const used=new Set();
+    try{allCardsRaw().forEach(x=>{['img','imgL'].forEach(k=>{if(x.c[k])used.add(x.c[k])})})}catch(e){}
+    for(const r of keys){if(/\.(webp|png|jpe?g)(\?|$)/i.test(r.url)&&!/\/data\//.test(r.url)&&!r.url.startsWith(location.origin)){n++;const base=r.url.replace(/\/(low|high)\.(webp|png|jpg)$/i,'');if(![...used].some(u=>u.startsWith(base)))unused.push(r)}}}catch(e){}
+  let est=null;try{est=await navigator.storage.estimate()}catch(e){}let pers=false;try{pers=await navigator.storage.persisted()}catch(e){}return{n,unused,est,pers}}
+{const _m=more;more=function(v){_m(v);const L=v.querySelector('.list');if(!L)return;const r=el('button','row');const tx=el('div','tx');const b=el('b',null,'Fotos guardadas en el móvil'),s=el('small',null,'Calculando…');tx.append(b,s);r.appendChild(tx);L.appendChild(r);
+  nvPhotoUse().then(u=>{const mb=u.est&&u.est.usage?Math.round(u.est.usage/1048576):null;s.textContent=`${u.n} fotos${mb!==null?' · '+mb+' MB':''} · ${u.pers?'protegidas frente a limpiezas':'Android podría borrarlas si falta espacio'}`+(u.unused.length?` · ${u.unused.length} sin uso: toca para quitarlas`:'');
+    r.onclick=async()=>{if(!u.unused.length){mtoast('No hay fotos sin uso');return}const c=await caches.open('pi-movil-1');for(const q of u.unused)await c.delete(q);mtoast(`Quitadas ${u.unused.length} fotos sin uso`);render()}})}}
+
+/* ---- índice del ordenador dentro del álbum (6) ---- */
+function nvAlbIndex(st){const b=st.b,o=st.o;if(o.querySelector('.nv-ixb'))return;const top=o.querySelector('.alb-top');if(!top)return;
+  const bt=el('button','nv-ixb');bt.type='button';bt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Índice</span>';
+  const ttl=top.querySelector('.alb-ttl');if(ttl)ttl.before(bt);else top.prepend(bt);
+  const pan=el('div','nv-ix');o.appendChild(pan);
+  const fill=()=>{pan.innerHTML='';pan.appendChild(el('div','nv-ixh',b.name));let prev=null;
+    for(let i=0;i*2<b.pages.length;i++){const t=i===0?'Portada':(b.titles[i]||`Hojas ${i*2+1}–${i*2+2}`);const inf=albSpreadInfo(b,i);
+      const reg=String(t).trim().toUpperCase();if(i>0&&reg!==prev)pan.appendChild(el('div','nv-ixg',reg));prev=reg;
+      const r=el('button','nv-ixr'+(i===st.sp?' on':''));r.type='button';r.append(nvCrest(t,b.colors[i]));const tx=el('div');tx.append(el('b',null,t),el('small',null,`Hojas ${i*2+1}–${i*2+2}`));
+      const v=el('div','v');v.append(el('b',null,inf.n?`${inf.g}/${inf.n}`:'—'),el('small',null,inf.v?eur(inf.v):''));const pb=el('i','pb');const pi=el('i');pi.style.width=(inf.n?inf.g/inf.n*100:0)+'%';pb.appendChild(pi);
+      r.append(tx,v,pb);r.onclick=e=>{e.stopPropagation();const s=o.querySelectorAll('.alb-scrub button')[i];if(s)s.click();pan.classList.remove('open')};pan.appendChild(r)}
+    const on=pan.querySelector('.on');if(on)setTimeout(()=>on.scrollIntoView({block:'center'}),0)};
+  bt.onclick=e=>{e.stopPropagation();if(!pan.classList.contains('open'))fill();pan.classList.toggle('open')};
+  o.addEventListener('pointerdown',e=>{if(pan.classList.contains('open')&&!pan.contains(e.target)&&!bt.contains(e.target))pan.classList.remove('open')},true)}
+{const _ao=albumOpen;albumOpen=function(b,sp,user){_ao.apply(this,arguments);try{if(ALB&&ALB.b===b)nvAlbIndex(ALB)}catch(e){console.error(e)}}}
+
+/* ---- app de Android: huella, enlaces dentro y voz (8, 9, 10) ---- */
+const NV_APP=()=>!!(window.PokeIndexApp&&PokeIndexApp.version&&parseFloat(PokeIndexApp.version())>=1.4);
+const NV_CB={};let NV_CBN=0;window.piAppCb=(id,ok,val)=>{const f=NV_CB[id];delete NV_CB[id];if(f)f(ok,val)};
+const nvAsk=(fn,...a)=>new Promise(res=>{const id='c'+(++NV_CBN);NV_CB[id]=(ok,val)=>res({ok,val});try{PokeIndexApp[fn](id,...a)}catch(e){delete NV_CB[id];res({ok:false})}});
+/* huella al abrir */
+const nvBioOn=()=>NV_APP()&&LS.get('pi-app-bio',false);
+async function nvBioGate(){if(!nvBioOn()||window.__nvBioOk)return true;const ov=el('div','nv-lock');ov.innerHTML='<div class="fp">⦿</div><b>PokeIndex</b><small>Toca el sensor de huella para entrar</small>';const again=el('button','hz-back','Usar la huella');again.type='button';ov.appendChild(again);document.body.appendChild(ov);
+  for(;;){const r=await nvAsk('bio','Desbloquear PokeIndex');if(r.ok){window.__nvBioOk=true;ov.remove();return true}await new Promise(res=>{again.onclick=res})}}
+{const _sh=show;show=function(){_sh.apply(this,arguments);if(nvBioOn()&&!window.__nvBioOk)nvBioGate()}}
+/* enlaces de Cardmarket y CollectHolo en una pestaña por encima de la app */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a||!NV_APP())return;if(a.href.startsWith(location.origin))return;e.preventDefault();e.stopPropagation();try{PokeIndexApp.openTab(a.href)}catch(err){location.href=a.href}},true);
+/* voz en el buscador */
+{const _s=search;search=function(v){_s(v);if(!NV_APP()||v.querySelector('.mic'))return;const t=v.querySelector('.tools');if(!t)return;
+  const mic=el('button','mic','🎤');mic.type='button';mic.title='Buscar por voz';t.insertBefore(mic,t.children[1]);
+  mic.onclick=async()=>{mic.classList.add('on');const r=await nvAsk('voice','Di el nombre de la carta');mic.classList.remove('on');if(!r.ok||!r.val)return;
+    const q=String(r.val).replace(/[.,!?¿¡]/g,'').trim();F.q=q;const i=t.querySelector('input');i.value=q;i.dispatchEvent(new Event('input'))}}}
+/* en Más: huella de Android en vez de la del navegador */
+{const _m=more;more=function(v){_m(v);if(!NV_APP())return;const L=v.querySelector('.list');if(!L)return;
+  [...L.querySelectorAll('.row')].forEach(r=>{const b=r.querySelector('b');if(b&&/huella/i.test(b.textContent))r.remove()});
+  const on=LS.get('pi-app-bio',false);const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Pedir la huella al abrir: '+(on?'Sí':'No')),el('small',null,'Con el lector de huella del móvil'));r.appendChild(tx);
+  r.onclick=async()=>{if(!on){const k=await nvAsk('bio','Activar la huella en PokeIndex');if(!k.ok){mtoast('No se pudo comprobar la huella');return}window.__nvBioOk=true}LS.set('pi-app-bio',!on);render()};L.appendChild(r)}}
+
+/* ---- iconos propios en la barra (11) ---- */
+const NV_IC={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 4h6.5v16H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M12.5 4H19a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6.5z"/><path d="M7 8h2.5M7 11.5h2.5M15 8h2.5M15 11.5h2.5" stroke-linecap="round"/></svg>',
+  all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
+  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8.5" y="7.5" width="7" height="9" rx="1.2"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>'};
+function nvNavIcons(){document.querySelectorAll('nav button[data-t]').forEach(b=>{const i=b.querySelector('i');const s=NV_IC[b.dataset.t];if(i&&s&&!i.dataset.nv){i.innerHTML=s;i.dataset.nv=1}})}
+
+/* ---- céntimos en pequeño (12) ---- */
+function nvCents(root){(root||document).querySelectorAll('.lp-big,.lp-mid,.lp-jtx strong,.hz-sc b,.bhead-t>b,.lp-sum b,.bs-price>b').forEach(e=>{if(e.dataset.nvc||e.children.length&&!e.querySelector('small'))return;
+    const t=e.textContent;const m=/^([+−\-]?[\d.\s]+),(\d{2})\s*€$/.exec(t.trim());if(!m)return;const keep=[...e.children].filter(c=>c.tagName==='SMALL');
+    e.textContent='';e.append(document.createTextNode(m[1]),el('span','nv-dec',','+m[2]),el('span','nv-eur','€'));keep.forEach(k=>e.appendChild(k));e.dataset.nvc=1})}
+
+/* ---- chapas con acabado (13) y escudos en las listas (14) ---- */
+function nvRarFinish(root){(root||document).querySelectorAll('.lp-ri>i,.lp-rtab>i,.nv-grr>i,.chip.nv-rr>i').forEach(i=>{if(!i.dataset.rr)i.dataset.rr=i.classList.contains('nd')?'NODATA':i.textContent.trim()})}
+{const _lr=lpRows;lpRows=function(A,opt){const box=_lr(A,opt);try{[...box.querySelectorAll('.lp-row')].forEach((r,k)=>{const x=A[k];if(!x||!x.c.reg)return;const tx=r.querySelector('.lp-tx small');if(!tx)return;
+    const sp=Math.floor(x.p/2);tx.prepend(nvCrest(x.c.reg,(x.b.colors||[])[sp]));tx.classList.add('nv-crs')})}catch(e){}return box}}
+{const _b=binder;binder=function(v,b){_b(v,b);try{let sp=-1;[...v.querySelectorAll('.list .row')].forEach(r=>{const d=r.querySelector('.dot');if(!d)return;const t=(r.querySelector('.tx b')||{}).textContent||'';
+      const col=d.style.background;d.replaceWith(nvCrest(t,col))})}catch(e){}}}
+/* aplicar tras cada pintado */
+{const _r=render;render=function(){_r.apply(this,arguments);try{nvNavIcons();nvCents();nvRarFinish()}catch(e){}}}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&n.matches&&(n.matches('#sheet,.alb,.bs,.hz-sc,.in')||n.querySelector('.bs,.hz-sc,.nv-grr'))){try{nvCents(n);nvRarFinish(n)}catch(e){}}}}).observe(document.body,{childList:true,subtree:true});
+
 /* ===================== v247 · actualizar la app del móvil sin el ordenador (paquete .pimob) ===================== */
-const PI_MV=+'1797864576'||0;
+const PI_MV=+'1797866210'||0;
 const UP_OK=/^(index\.html|scan\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|dorso\.webp|logo\.mp4|logo-poster\.webp)$/;
 async function upGH(){const t=JSON.parse(new TextDecoder().decode(await dec(await getBin('t.bin'))));if(!t||!t.token)throw new Error('Falta el permiso de GitHub: publica una vez desde el ordenador');return t}
 async function upApi(G,path,opt){const r=await fetch('https://api.github.com/repos/'+G.login+'/'+G.repo+path,{...(opt||{}),headers:{Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
