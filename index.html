@@ -892,6 +892,19 @@ html.hz .alb-top .fs-chips button{padding:5px 8px;gap:4px}
 html.hz .alb-top .fs-chips button:not(.on) span{display:none}
 html.hz .alb-top .hz-st{order:5}
 html.hz .alb-top .alb-fs{order:6}
+
+/* v240 · instalar como app */
+.ins-ban{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 10px 10px 12px;border-radius:14px;background:linear-gradient(90deg,rgba(233,196,106,.14),rgba(233,196,106,.04));border:1px solid rgba(233,196,106,.35)}
+.ins-ban>i{width:26px;height:26px;color:#E9C46A;flex:0 0 auto}.ins-ban>i svg{width:100%;height:100%}
+.ins-ban>div{flex:1;min-width:0;display:flex;flex-direction:column}.ins-ban b{font:800 13px 'Plus Jakarta Sans','Manrope',sans-serif;color:#f1ece2}.ins-ban small{font:500 11px 'Plus Jakarta Sans','Manrope',sans-serif;color:#b8ad95}
+.ins-go{height:34px;padding:0 14px;border-radius:10px;border:0;background:#FFCB05;color:#141214;font:800 12.5px 'Plus Jakarta Sans','Manrope',sans-serif}
+.ins-x{width:30px;height:30px;border-radius:9px;border:0;background:none;color:#9a917f;font-size:14px}
+html.hz .ins-ban{margin:0}
+.ins-ov{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ins-box{max-width:380px;width:100%;padding:20px;border-radius:18px;background:#17171b;border:1px solid rgba(255,255,255,.1);color:#f1ece2;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.ins-box>b{font:800 18px 'Outfit','Manrope',sans-serif}.ins-box p{color:#b8ad95;font-size:13px;line-height:1.45;margin:8px 0}
+.ins-box ol{margin:8px 0 14px;padding-left:20px;font-size:13.5px;line-height:1.5}.ins-box li{margin:4px 0}
+.ins-ok{width:100%;height:42px;border-radius:12px;border:0;background:#FFCB05;color:#141214;font:800 14px 'Plus Jakarta Sans','Manrope',sans-serif}
 </style></head>
 <body>
 <div id="lock">
@@ -2050,7 +2063,7 @@ function hzPort(){document.body.classList.toggle('hz-port',HZ&&!isLand())}
 function hzApply(){document.documentElement.classList.toggle('hz',HZ);hzPort();hzRail()}
 async function hzLock(on){try{if(on){const de=document.documentElement;if(!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
       if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape').catch(()=>{})}
-    else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen().catch(()=>{})}}catch(e){}}
+    else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}}catch(e){}}
 function hzSet(on){HZ=!!on;LS.set(HZK,HZ);try{if(ALB)albumClose()}catch(e){}ALB_NO=HZ?false:ALB_NO;hzApply();hzLock(HZ);stack=[];render();scrollTo(0,0);
   if(navigator.vibrate)navigator.vibrate(10);mtoast(HZ?'Modo horizontal · gira el móvil':'Modo vertical')}
 function hzBtn(){const b=el('button','hz-btn');b.type='button';b.innerHTML=(HZ?HZ_IC.ver:HZ_IC.rot)+`<span>${HZ?'Vertical':'Horizontal'}</span>`;
@@ -2094,6 +2107,43 @@ function hzSpStats(b,sp){let v=0,g=0,n=0,miss=0,pf=0,inv=0;[sp*2,sp*2+1].forEach
 matchMedia('(orientation:landscape)').addEventListener('change',()=>{hzPort();if(HZ&&!ALB&&document.body.classList.contains('lp-on')){const y=scrollY;render();scrollTo(0,y)}});
 hzRot();hzApply();
 {const _r=render;render=function(){_r();hzRail()}}
+
+/* ===================== v240 · siempre a pantalla completa + instalar PokeIndex como app ===================== */
+const FS_APP=()=>['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
+const fsWant=()=>LS.get('pi-movil-fsall',true)!==false;
+let FS_ARM=false;
+async function fsEnter(){try{const de=document.documentElement;if(!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'})}catch(e){}
+  if(HZ)try{await screen.orientation.lock('landscape')}catch(e){}}
+/* el navegador solo deja entrar en pantalla completa con un toque: al volver a PokeIndex, el primer toque la recupera */
+function fsArm(){if(!fsWant())return;if(FS_APP()){if(HZ)try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}return}
+  if(document.fullscreenElement||FS_ARM||!document.documentElement.requestFullscreen)return;FS_ARM=true;
+  const go=e=>{removeEventListener('pointerup',go,true);removeEventListener('click',go,true);FS_ARM=false;if(!document.fullscreenElement&&fsWant())fsEnter()};
+  addEventListener('pointerup',go,true);addEventListener('click',go,true)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fsArm()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setTimeout(fsArm,400)});
+addEventListener('focus',()=>fsArm());fsArm();
+/* instalar como app (en Android se instala como una aplicación más y se abre siempre a pantalla completa) */
+let PI_BIP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();PI_BIP=e;document.body.classList.add('can-install')});
+addEventListener('appinstalled',()=>{PI_BIP=null;LS.set('pi-movil-inst',1);document.body.classList.remove('can-install');document.querySelectorAll('.ins-ban').forEach(x=>x.remove());mtoast('PokeIndex instalada en tu móvil')});
+function insHelp(){document.querySelector('.ins-ov')?.remove();const o=el('div','ins-ov');const b=el('div','ins-box');
+  const ua=navigator.userAgent;const sam=/SamsungBrowser/i.test(ua),ios=/iPhone|iPad/i.test(ua);
+  b.append(el('b',null,'Instalar PokeIndex'),el('p',null,'Así tendrás un icono en el móvil y se abrirá siempre a pantalla completa, sin la barra del navegador, también al volver de Cardmarket o CollectHolo.'));
+  const ol=el('ol');(ios?['Toca el botón Compartir (el cuadrado con la flecha).','Elige «Añadir a pantalla de inicio».','Abre PokeIndex desde el icono nuevo.']:
+    sam?['Toca el menú ≡ (abajo a la derecha).','Elige «Añadir página a» → «Pantalla de inicio» (o el icono ⬇ de la barra de direcciones, si aparece).','Abre PokeIndex desde el icono nuevo.']:
+    ['Toca el menú ⋮ del navegador.','Elige «Instalar aplicación» (o «Añadir a pantalla de inicio» → «Instalar»).','Abre PokeIndex desde el icono nuevo.']).forEach(t=>ol.appendChild(el('li',null,t)));b.appendChild(ol);
+  const ok=el('button','ins-ok','Entendido');ok.type='button';ok.onclick=()=>o.remove();b.appendChild(ok);o.appendChild(b);o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o)}
+async function piInstall(){if(PI_BIP){const e=PI_BIP;PI_BIP=null;try{e.prompt();await e.userChoice}catch(err){}document.body.classList.remove('can-install');return}insHelp()}
+function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-insno',0))return null;const w=el('div','ins-ban');const i=el('i');i.innerHTML=HZ_IC.rot;
+  const tx=el('div');tx.append(el('b',null,'Instala PokeIndex en el móvil'),el('small',null,'Se abre siempre a pantalla completa'));
+  const go=el('button','ins-go','Instalar');go.type='button';go.onclick=e=>{e.stopPropagation();piInstall()};
+  const x=el('button','ins-x','✕');x.type='button';x.setAttribute('aria-label','No mostrar más');x.onclick=e=>{e.stopPropagation();LS.set('pi-movil-insno',1);w.remove()};
+  w.append(i,tx,go,x);return w}
+{const _h=home;home=function(v){_h(v);try{const b=insBanner();if(b){const at=v.querySelector('.hz-top')||v.querySelector('.lp-hero');if(at)at.after(b);else v.prepend(b)}}catch(e){}}}
+{const _m=more;more=function(v){_m(v);const L=v.querySelector('.list');if(!L)return;
+  if(!FS_APP()){const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Instalar PokeIndex como app'),el('small',null,'Icono propio y siempre a pantalla completa'));r.appendChild(tx);r.onclick=()=>piInstall();L.prepend(r)}
+  const r2=el('button','row');const t2=el('div','tx');const on=fsWant();t2.append(el('b',null,'Pantalla completa siempre: '+(on?'Sí':'No')),el('small',null,FS_APP()?'Instalada: ya se abre a pantalla completa':'Al volver a PokeIndex, el primer toque la recupera'));r2.appendChild(t2);
+  r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ---------- arranque ---------- */
 (async()=>{try{META=await getMeta()}catch(e){$('#perr').textContent=e.message;$('#lf').classList.add('hide');return}
