@@ -952,6 +952,20 @@ html.hz main{overflow-x:clip}/* sin overflow en html/body: rompía el desplazami
 html:not(.hz) .hz-lw{display:flex;flex-direction:column;align-items:center;gap:5px}
 html:not(.hz) .hz-lw .hz-btn{position:static;height:26px;padding:0 9px;font-size:10px;min-width:96px}
 html:not(.hz) .hz-lw .hz-btn svg{width:14px;height:14px}
+
+/* v248 · «¿Quién es ese Pokémon?» en horizontal: silueta a la izquierda y respuestas a la derecha, todo en una pantalla */
+html.hz .qz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"st sc" "st op" "st rs";grid-template-rows:auto auto minmax(0,1fr);gap:8px 14px;height:calc(100dvh - 66px);padding-bottom:8px;align-content:start}
+html.hz .qz-wait,html.hz .qz>.foot{grid-column:1/-1}
+html.hz .qz-stage{grid-area:st;height:100%;min-height:0}
+html.hz .qz-img{max-height:80%;max-width:80%}
+html.hz .qz-score{grid-area:sc;align-items:center}
+html.hz .qz-opts{grid-area:op;gap:8px}
+html.hz .qz-o{padding:11px 8px;font-size:13.5px;border-radius:12px}
+html.hz .qz-res{grid-area:rs;min-height:0;overflow:auto;gap:7px}
+html.hz .qz-say{font-size:16px}
+html.hz .qz-card{padding:6px 8px;gap:10px}html.hz .qz-card img{width:38px}
+html.hz .qz-card b{font-size:12.5px}html.hz .qz-card small{font-size:11px}
+html.hz .qz-next{padding:9px;font-size:13.5px}
 </style></head>
 <body>
 <div id="lock">
@@ -2108,8 +2122,12 @@ const HZK='pi-movil-hz';const HZ_APP=!!window.PokeIndexApp;
 let HZ=HZ_APP?(()=>{try{return sessionStorage.getItem('pi-hz-app')!=='0'}catch(e){return true}})():!!LS.get(HZK,false),HZ_AUTO=null;/* en la app de Android, en horizontal salvo que elijas vertical */
 const HZ_IC={upd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.2L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.2L20 15"/><path d="M20 19.5V15h-4.5"/></svg>',rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2.2"/><path d="M17 12.5h.01"/><path d="M8 3.5a8 8 0 0 1 8 0M14.5 2l1.6 1.5-1.6 1.5"/></svg>',
   ver:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M12 18h.01"/></svg>'};
-function hzPort(){document.body.classList.toggle('hz-port',HZ&&!isLand())}
-function hzApply(){document.documentElement.classList.toggle('hz',HZ);try{window.PokeIndexApp&&PokeIndexApp.setOrientation(HZ?'landscape':'any')}catch(e){}hzPort();hzRail()}
+/* en la app, «Más» y «Escanear» se ven en vertical; al volver al resto, otra vez en horizontal */
+const hzTmpV=()=>HZ_APP&&HZ&&tab==='more';
+const hzOn=()=>HZ&&!hzTmpV();
+function hzPort(){document.body.classList.toggle('hz-port',hzOn()&&!isLand())}
+let HZ_OR='';
+function hzApply(){const on=hzOn();document.documentElement.classList.toggle('hz',on);const o=on?'landscape':hzTmpV()?'portrait':'any';try{if(window.PokeIndexApp&&o!==HZ_OR){HZ_OR=o;PokeIndexApp.setOrientation(o)}}catch(e){}hzPort();hzRail()}
 async function hzLock(on){try{if(on){const de=document.documentElement;if(!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
       if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape').catch(()=>{})}
     else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}}catch(e){}}
@@ -2122,10 +2140,10 @@ function hzRot(){if(document.getElementById('hzRot'))return;const o=el('div','hz
   const back=el('button','hz-back','Volver al modo vertical');back.type='button';back.onclick=()=>hzSet(false);
   o.append(ph,el('b',null,'Gira el móvil'),el('small',null,'El modo horizontal se ve como PokeIndex en el ordenador.'),back);document.body.appendChild(o)}
 /* barra lateral (las pestañas de abajo pasan a la izquierda) */
-function hzRail(){const nav=document.querySelector('nav');if(!nav)return;let b=nav.querySelector('.hz-nb'),u=nav.querySelector('.hz-up');
-  if(HZ&&!b){u=el('button','hz-up');u.type='button';u.innerHTML='<i>'+HZ_IC.upd+'</i>Actualizar';u.onclick=()=>piUpdNow();nav.appendChild(u);
+function hzRail(){const nav=document.querySelector('nav');if(!nav)return;let b=nav.querySelector('.hz-nb'),u=nav.querySelector('.hz-up');const H=hzOn();
+  if(H&&!b){u=el('button','hz-up');u.type='button';u.innerHTML='<i>'+HZ_IC.upd+'</i>Actualizar';u.onclick=()=>piUpdNow();nav.appendChild(u);
     b=el('button','hz-nb');b.type='button';b.innerHTML='<i>'+HZ_IC.ver+'</i>Vertical';b.onclick=()=>hzSet(false);nav.appendChild(b)}
-  else if(!HZ&&b){b.remove();if(u)u.remove()}}
+  else if(!H&&b){b.remove();if(u)u.remove()}}
 
 /* ---- inicio: botón junto al logo y, en horizontal, la composición del ordenador ---- */
 function hzHome(v){const q=s=>v.querySelector(':scope>'+s);const hero=q('.lp-hero'),ks=q('.lp-ksel'),col=q('.lp-col'),two=q('.lp-2'),cards=q('.lp-cards'),bind=q('.lp-bind'),rar=q('.lp-rar'),lang=q('.lp-lang'),gems=q('.lp-gems'),pend=q('.lp-pend'),qz=q('.qz-go'),foot=q('.foot');
@@ -2157,7 +2175,9 @@ function hzSpStats(b,sp){let v=0,g=0,n=0,miss=0,pf=0,inv=0;[sp*2,sp*2+1].forEach
 /* ---- arranque del modo ---- */
 matchMedia('(orientation:landscape)').addEventListener('change',()=>{hzPort();if(HZ&&!ALB&&document.body.classList.contains('lp-on')){const y=scrollY;render();scrollTo(0,y)}});
 hzRot();hzApply();
-{const _r=render;render=function(){_r();hzRail()}}
+{const _r=render;render=function(){const was=document.documentElement.classList.contains('hz');const now=hzOn();if(was!==now)document.documentElement.classList.toggle('hz',now);_r();hzApply()}}
+/* «Escanear» abre el escáner en vertical (al volver, la app se pone sola en horizontal) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('nav button[data-t="scan"]');if(b&&window.PokeIndexApp){try{PokeIndexApp.setOrientation('portrait')}catch(err){}}},true);
 
 /* ===================== v240 · siempre a pantalla completa + instalar PokeIndex como app ===================== */
 const FS_APP=()=>!!window.PokeIndexApp||['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
@@ -2197,7 +2217,7 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
-const PI_APPV='9d209b3e5c';
+const PI_APPV='13bdd99b4f';
 function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
   const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
 function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
@@ -2240,7 +2260,7 @@ async function piUpdNow(){if(UPD_NOW)return;UPD_NOW=true;document.querySelectorA
   const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Buscar actualizaciones'),el('small',null,'Trae al momento la última versión y los últimos datos del ordenador'));r.appendChild(tx);r.onclick=()=>piUpdNow();L.prepend(r)}}
 
 /* ===================== v247 · actualizar la app del móvil sin el ordenador (paquete .pimob) ===================== */
-const PI_MV=+'1797863579'||0;
+const PI_MV=+'1797864576'||0;
 const UP_OK=/^(index\.html|scan\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|dorso\.webp|logo\.mp4|logo-poster\.webp)$/;
 async function upGH(){const t=JSON.parse(new TextDecoder().decode(await dec(await getBin('t.bin'))));if(!t||!t.token)throw new Error('Falta el permiso de GitHub: publica una vez desde el ordenador');return t}
 async function upApi(G,path,opt){const r=await fetch('https://api.github.com/repos/'+G.login+'/'+G.repo+path,{...(opt||{}),headers:{Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
