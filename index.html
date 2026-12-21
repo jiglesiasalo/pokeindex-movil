@@ -1073,6 +1073,59 @@ html.nv-lowq :is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i::before{animation:none!i
 .list .row>.nv-mi{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;margin-right:12px;border-radius:11px;background:rgba(233,196,106,.1);box-shadow:inset 0 0 0 1px rgba(233,196,106,.25);color:#E9C46A;font-style:normal}
 .list .row>.nv-mi svg{width:19px;height:19px}
 .list .row{display:flex;align-items:center}
+
+/* ===== v252 · ronda 4 del móvil ===== */
+/* 5 · tus cartas de este Pokémon */
+.nv-mr{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.nv-mc{flex:0 0 auto;width:78px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;border-radius:11px;background:#1b1c21;border:1px solid #2c2d33;scroll-snap-align:start;color:inherit}
+.nv-mc img{width:66px;aspect-ratio:.716;object-fit:cover;border-radius:5px;background:#101115}
+.nv-mc b{font:800 11.5px 'Plus Jakarta Sans','Manrope',sans-serif;color:#FFE27A}
+.nv-mc small{font-size:9.5px;color:#8f887a;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-mc.on{border-color:#E9C46A;box-shadow:0 0 0 1px #E9C46A inset}.nv-mc.on small::before{content:'Esta · '}
+.nv-mc.miss img{opacity:.45;filter:grayscale(.7)}.nv-mc.miss b{color:#9a917f}
+/* 10 · tres botones de tienda */
+.nv-links.n3 .nv-lb.by{grid-column:1/-1;height:36px}
+.nv-lb.by{border-color:rgba(255,120,60,.45);color:#ffb58a}
+/* 11 · escudos que brillan */
+.nv-cr{position:relative;overflow:hidden}
+.nv-cr.nv-shine{animation:nvCrG .95s ease-out}
+.nv-cr.nv-shine::after{content:'';position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 38%,rgba(255,244,200,.95) 50%,transparent 62%);transform:translateX(-110%);animation:nvCrS .95s ease-out forwards;pointer-events:none}
+@keyframes nvCrS{to{transform:translateX(110%)}}
+@keyframes nvCrG{35%{box-shadow:inset 0 0 0 1.5px #FFE27A,0 0 0 1px rgba(0,0,0,.5),0 0 14px 3px rgba(255,203,5,.6)}}
+/* 12 · pantalla de contraseña */
+#lock.nv-lk{position:relative;overflow:hidden;background:radial-gradient(120% 75% at 50% 0%,#221d10 0%,#0d0e12 55%,#07080b 100%);gap:14px}
+.nv-lkp{position:absolute;inset:0;pointer-events:none;z-index:0}
+.nv-lkp i{position:absolute;border-radius:50%;background:#FFCB05;box-shadow:0 0 6px 1px rgba(255,203,5,.7);opacity:0;animation:nvLkP 8s linear infinite}
+@keyframes nvLkP{0%{opacity:0;transform:translateY(0)}25%{opacity:.75}100%{opacity:0;transform:translateY(-90px)}}
+.nv-lklogo,.nv-lkc{position:relative;z-index:1}
+.nv-lklogo{width:min(320px,82vw);aspect-ratio:480/346;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent 100%);mask:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.nv-lklogo video{width:100%;height:100%;object-fit:cover;display:block}
+.nv-lkc{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(340px,100%)}
+#lock.nv-lk h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#lock.nv-lk p{font-size:12.5px;color:#9a917f;line-height:1.45}
+#lock.nv-lk form{width:100%}
+#lock.nv-lk input[type=password]{background:rgba(23,24,29,.92);border-color:rgba(233,196,106,.35);color:#f3efe4}
+#lock.nv-lk input[type=password]:focus{border-color:#E9C46A;box-shadow:0 0 0 3px rgba(233,196,106,.18)}
+#lock.nv-lk input[type=password]::placeholder{color:#7d7666}
+#lock.nv-lk .chk{color:#9a917f;font-size:13px}#lock.nv-lk .chk input{accent-color:#E9C46A}
+#lock.nv-lk form .btn:not(.ghost){background:linear-gradient(180deg,#FFD84A,#E9B400);color:#17130a;box-shadow:0 6px 18px rgba(233,180,0,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+#lock.nv-lk .nv-qrb{margin-top:0;height:44px;font-weight:800}
+#lock.nv-lk .err{color:#ff8a7a}
+@media (orientation:landscape) and (max-height:560px){
+  #lock.nv-lk{flex-direction:row;gap:clamp(16px,4vw,40px);padding:12px 28px}
+  .nv-lklogo{width:min(46vw,400px)}.nv-lkc{width:min(330px,44vw);gap:8px}
+  #lock.nv-lk p{display:none}#lock.nv-lk form{gap:8px}#lock.nv-lk input[type=password],#lock.nv-lk .btn{height:42px}#lock.nv-lk .nv-qrb{height:40px}}
+/* 13 · avisos */
+.mtoast.nv-t{display:flex;align-items:center;gap:10px;max-width:min(92vw,480px);width:max-content;padding:10px 16px 12px 11px;border-radius:14px;background:rgba(17,18,23,.97);color:#f3efe4;border:1px solid rgba(233,196,106,.55);font-weight:700;font-size:13px;line-height:1.35;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.6)}
+.nv-ti{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(233,196,106,.16);color:#E9C46A}.nv-ti svg{width:14px;height:14px}
+.mtoast.nv-t.ok .nv-ti{background:rgba(110,210,140,.16);color:#86dca0}
+.mtoast.nv-t.err{border-color:rgba(255,120,105,.6)}.mtoast.nv-t.err .nv-ti{background:rgba(255,120,105,.16);color:#ff8a7a}
+.nv-tb{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:#E9C46A;transform-origin:left;animation:nvTb linear forwards}
+.mtoast.nv-t.ok .nv-tb{background:#86dca0}.mtoast.nv-t.err .nv-tb{background:#ff8a7a}
+@keyframes nvTb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* 15 · número de hoja grabado */
+.alb-pn{font:700 10px/1 'Cinzel','Trajan Pro',Georgia,serif!important;letter-spacing:.14em;color:rgba(233,196,106,.55)!important;text-shadow:0 1px 0 rgba(0,0,0,.75),0 -1px 0 rgba(255,240,200,.14);bottom:4px!important}
+.alb-pn::before,.alb-pn::after{content:'—';margin:0 .35em;opacity:.55;letter-spacing:0}
 </style></head>
 <body>
 <div id="lock">
@@ -2272,7 +2325,7 @@ function hzSpStats(b,sp){let v=0,g=0,n=0,miss=0,pf=0,inv=0;[sp*2,sp*2+1].forEach
     if(c.st==='no-comprada'){miss+=a||0}else{if(c.st==='obtenida')g++;v+=a||0;if(a!==null&&bp!==null){pf+=a-bp;inv+=bp}}})});return{v,g,n,miss,pf,inv}}
 {const _ao=albumOpen;albumOpen=function(b,sp,user){_ao.apply(this,arguments);const st=ALB;if(!st||st.b!==b)return;try{
     const tb=st.o.querySelector('.alb-ttl b'),top=st.o.querySelector('.alb-top');if(!tb)return;const box=el('div','hz-st');if(top)top.appendChild(box);
-    const fix=()=>{const i=st.sp;const t=tb.textContent.trim();const dot=tb.querySelector(':scope>i');if(dot)dot.replaceWith(nvCrest(i===0?'Portada':t,b.colors[i]));
+    const fix=()=>{const i=st.sp;const t=tb.textContent.trim();const dot=tb.querySelector(':scope>i');if(dot){const cr=nvCrest(i===0?'Portada':t,b.colors[i]);dot.replaceWith(cr);/* v252 · el escudo brilla al llegar a otra región */if(t!==st._nvReg){st._nvReg=t;setTimeout(()=>{try{nvShine(cr)}catch(e){}},60)}}
       if(b.kind==='ventas'||i===0){box.innerHTML='';return}const s=hzSpStats(b,i);box.innerHTML='';
       const cell=(k,val,cls)=>{const d=el('div','hz-sc '+(cls||''));d.append(el('span',null,k),el('b',null,val));box.appendChild(d)};
       cell('Valor',eur(s.v));cell('Profit',(s.pf>=0?'+':'−')+eur(Math.abs(s.pf)),s.pf>=0?'pos':'neg');cell('Me falta',eur(s.miss),'miss')};
@@ -2325,7 +2378,7 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
-const PI_APPV='0b78108614';
+const PI_APPV='9abddafc93';
 function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
   const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
 function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
@@ -2642,8 +2695,90 @@ let NV_COUNTED=false;
 /* ---- v251 · los álbumes se abren siempre por la primera página ---- */
 {const _b=binder;binder=function(v,b){_b(v,b);try{v.querySelectorAll('.alb-go').forEach(a=>{a.innerHTML='<i>▯</i>Abrir como álbum';a.onclick=()=>albumOpen(b,0,true)})}catch(e){}}}
 
+/* ===================== v252 · ronda 4 de mejoras del móvil ===================== */
+/* ---- 1 · primera carga en paralelo: hasta 4 descargas a la vez ---- */
+async function nvPool(items,n,fn){const out=new Array(items.length);let i=0;
+  const w=async()=>{while(i<items.length){const k=i++;out[k]=await fn(items[k],k)}};
+  await Promise.all(Array.from({length:Math.max(1,Math.min(n,items.length))},w));return out}
+async function nvBuild(m,old){const parts=[...m.bo];const tot=parts.length+1+(m.imgs||[]).length;let k=0;const step=()=>nvBar(++k/tot);
+  const same=n=>old&&old.h&&old.h[n]===m.h[n];
+  const byName={};if(old&&D&&Array.isArray(old.bo))old.bo.forEach((n,i)=>{if(D.binders[i])byName[n]=D.binders[i]});
+  const all=await nvPool(['dm.bin',...parts],4,async(n,i)=>{const r=i===0?await nvGetJSON(n,m.h[n],!same(n)&&!!old):(same(n)&&byName[n]?byName[n]:await nvGetJSON(n,m.h[n],!!old));step();return r});
+  return{data:{...all[0],binders:all.slice(1)},step}}
+async function nvImgs(m,old,step,target){const fs=m.imgs||[];
+  const res=await nvPool(fs,4,async f=>{let r=null;if(!(old&&old.h&&old.h[f]===m.h[f])){try{r=await nvGetJSON(f,m.h[f],!!old)}catch(e){}}if(step)step();return r});
+  res.forEach(r=>{if(r)Object.assign(target,r)})}
+
+/* ---- 4 · logo animado: más ligero y en pausa cuando no se ve ---- */
+function nvLogoWatch(v){if(!v||v._nvw)return;v._nvw=1;let vis=true;const go=()=>{if(vis&&!document.hidden&&!REDUCED){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()};
+  try{const io=new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting);go()});io.observe(v)}catch(e){}document.addEventListener('visibilitychange',go)}
+{const _h=home;home=function(v){_h(v);try{v.querySelectorAll('.lp-logo video').forEach(nvLogoWatch)}catch(e){}}}
+
+/* ---- 5 · en la ficha, todas tus cartas de este mismo Pokémon ---- */
+let NV_PKC=null;
+async function nvPkIdx(){if(NV_PKC&&NV_PKC.d===D)return NV_PKC;const L=await pkList();const m=new Map(),memo=new Map();
+  allCardsRaw().forEach(x=>{if(x.b.kind==='ventas')return;const n=x.c.n;let r=memo.get(n);if(r===undefined){r=pkMatch(n,L)||null;memo.set(n,r)}if(!r)return;if(!m.has(r.id))m.set(r.id,[]);m.get(r.id).push(x)});
+  NV_PKC={d:D,m,memo};return NV_PKC}
+function nvOpenCard(z,list){if(history.state&&history.state.z){history.back();setTimeout(()=>sheet(z,list),200)}else sheet(z,list)}
+function nvMine(P,y){if(y.b.kind==='ventas')return;const body=P.querySelector('.bs-body');if(!body)return;
+  const d=el('details','bs-sec nv-mine');d.hidden=true;const o=BS_OPEN();d.open=o.mine!==0;const s=el('summary');const st=el('span',null,'Tus cartas de este Pokémon'),sm=el('small');s.append(st,sm);d.appendChild(s);
+  d.addEventListener('toggle',()=>{const m=BS_OPEN();m.mine=d.open?1:0;LS.set('pi-movil-bs-sec',m)});const row=el('div','nv-mr');d.appendChild(row);
+  body.insertBefore(d,body.querySelector('.bs-acts'));
+  nvPkIdx().then(ix=>{const r=ix.memo.get(y.c.n);if(!r)return;const all=(ix.m.get(r.id)||[]).slice();if(all.length<2)return;
+    all.sort((a,b)=>(num(b.c.pc)||0)-(num(a.c.pc)||0));
+    const own=all.filter(z=>z.c.st!=='no-comprada');st.textContent=`Tus ${pkNice(r.n)}`;sm.textContent=`${own.length} de ${all.length} · ${eur(own.reduce((t,z)=>t+(num(z.c.pc)||0),0))}`;
+    all.forEach(z=>{const me=z.c===y.c;const b=el('button','nv-mc'+(me?' on':'')+(z.c.st==='no-comprada'?' miss':''));b.type='button';
+      const im=el('img');im.loading='lazy';im.alt='';im.src=imgOf(z.c);const p=num(z.c.pc);
+      b.append(im,el('b',null,p!==null?eur(p):'—'),el('small',null,z.b.name));b.title=z.c.n;
+      if(!me)b.onclick=e=>{e.stopPropagation();nvOpenCard(z,all)};row.appendChild(b)});
+    d.hidden=false}).catch(()=>{})}
+
+/* ---- 10 · «Ver en Buyee» con el código de la carta ---- */
+const nvCode=c=>{const m=/\(([^()]*)\)\s*$/.exec(String(c.n||''));return(m?m[1]:(c.cd||'')).trim()};
+function nvBuyee(P,y){const lk=P.querySelector('.nv-links');if(!lk||lk.querySelector('.by'))return;const cd=nvCode(y.c);if(!cd)return;
+  const a=el('a','nv-lb by','Ver en Buyee');a.href='https://buyee.jp/mercari/search?keyword='+encodeURIComponent(cd);a.target='_blank';a.rel='noopener';a.title='Busca «'+cd+'» en Buyee (Mercari)';a.onclick=e=>e.stopPropagation();
+  lk.appendChild(a);lk.classList.add('n3')}
+{const _bp=bsPanel;bsPanel=function(o,y){const P=_bp(o,y);try{nvBuyee(P,y)}catch(e){}try{nvMine(P,y)}catch(e){}return P}}
+
+/* ---- 9 · compartir la carta como imagen también dentro de la app (APK 1.7) ---- */
+(function(){const A=window.PokeIndexApp;if(!A||typeof A.shareImage!=='function')return;
+  const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ko;r.readAsDataURL(f)});
+  try{navigator.canShare=d=>!!d;navigator.share=async d=>{d=d||{};const txt=[d.text,d.url].filter(Boolean).join('\n');
+    if(d.files&&d.files.length){if(!A.shareImage(await b64(d.files[0]),txt||''))throw new Error('No se pudo compartir');return}
+    if(A.share)A.share(txt||d.title||'')}}catch(e){}})();
+
+/* ---- 11 · los escudos brillan al tocarlos ---- */
+function nvShine(c){if(!c)return;c.classList.remove('nv-shine');void c.offsetWidth;c.classList.add('nv-shine');clearTimeout(c._nvs);c._nvs=setTimeout(()=>c.classList.remove('nv-shine'),1100)}
+document.addEventListener('pointerdown',e=>{const r=e.target.closest&&e.target.closest('.row,.nv-ixr,.alb-scrub button,.lp-ri,.chip.nv-rc');if(r)nvShine(r.querySelector('.nv-cr'))},{passive:true});
+
+/* ---- 12 · pantalla de contraseña con el estilo de la app ---- */
+(function(){const L=document.getElementById('lock');if(!L)return;L.classList.add('nv-lk');
+  const lg=el('div','nv-lklogo');const v=document.createElement('video');v.src='logo.mp4';v.poster='logo-poster.webp';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=!REDUCED;lg.appendChild(v);
+  const pt=el('div','nv-lkp');for(let i=0;i<28;i++){const s=el('i');const z=(1+Math.random()*2.4).toFixed(1)+'px';s.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;top:${(20+Math.random()*80).toFixed(1)}%;width:${z};height:${z};animation-delay:${(-Math.random()*9).toFixed(2)}s;animation-duration:${(6+Math.random()*6).toFixed(2)}s`;pt.appendChild(s)}
+  const col=el('div','nv-lkc');[...L.children].forEach(x=>{if(x.tagName==='IMG')x.remove();else col.appendChild(x)});
+  L.append(pt,lg,col);nvLogoWatch(v);
+  const pw=document.getElementById('pw');if(pw)pw.placeholder='Contraseña de PokeIndex'})();
+
+/* ---- 13 · avisos con estilo: icono, borde dorado y barra de tiempo ---- */
+function mtoast(t,ms,kind){const NV_TI={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',err:'<path d="M12 7v6"/><path d="M12 17h.01"/>',info:'<path d="M12 11v6"/><path d="M12 7.5h.01"/>'};document.querySelectorAll('.mtoast').forEach(x=>x.remove());ms=ms||2600;t=String(t==null?'':t);
+  if(!kind)kind=/no se pudo|error|incorrect|falta |no es válido|no es una/i.test(t)?'err':/✓|actualizado|subida|quitad|copiad|guardad|activad|listo|hecho/i.test(t)?'ok':'info';
+  t=t.replace(/\s*✓\s*/g,' ').trim();
+  const e=el('div','mtoast nv-t '+kind);e.setAttribute('role','status');const ic=el('i','nv-ti');ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+NV_TI[kind]+'</svg>';
+  const bar=el('b','nv-tb');bar.style.animationDuration=ms+'ms';e.append(ic,el('span',null,t),bar);document.body.appendChild(e);
+  setTimeout(()=>e.classList.add('out'),ms);setTimeout(()=>e.remove(),ms+400)}
+
+/* ---- 15 · número de hoja grabado en el álbum (7 o VII, a elegir en Más) ---- */
+const NV_PNK='pi-movil-num-hoja';
+{const _ap=albPage;albPage=function(b,p,L){const pg=_ap.apply(this,arguments);try{const n=pg.querySelector('.alb-pn');if(n)n.textContent=LS.get(NV_PNK,'n')==='r'?nvRoman(p+1):String(p+1)}catch(e){}return pg}}
+NV_MI.unshift([/número de hoja/i,'<path d="M6 4h12v16H6z"/><path d="M9 16h6"/><path d="M12 8v5"/>']);
+{const _m=more;more=function(v){_m(v);const L=v.querySelector('.list');if(!L||L.querySelector('.nv-pnr'))return;
+  const r=el('button','row nv-pnr');const tx=el('div','tx');const s=el('small');tx.append(el('b',null,'Número de hoja en el álbum'),s);r.appendChild(tx);
+  const upd=()=>{s.textContent=LS.get(NV_PNK,'n')==='r'?'En números romanos (VII) · toca para 7':'En números normales (7) · toca para VII'};upd();
+  r.onclick=()=>{LS.set(NV_PNK,LS.get(NV_PNK,'n')==='r'?'n':'r');upd();mtoast(LS.get(NV_PNK,'n')==='r'?'Hojas en números romanos':'Hojas en números normales')};
+  const q=[...L.querySelectorAll('.row')].find(x=>/calidad/i.test(x.textContent));if(q)q.after(r);else L.appendChild(r)}}
+
 /* ===================== v247 · actualizar la app del móvil sin el ordenador (paquete .pimob) ===================== */
-const PI_MV=+'1797869215'||0;
+const PI_MV=+'1797870304'||0;
 const UP_OK=/^(index\.html|scan\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|dorso\.webp|logo\.mp4|logo-poster\.webp)$/;
 async function upGH(){const t=JSON.parse(new TextDecoder().decode(await dec(await getBin('t.bin'))));if(!t||!t.token)throw new Error('Falta el permiso de GitHub: publica una vez desde el ordenador');return t}
 async function upApi(G,path,opt){const r=await fetch('https://api.github.com/repos/'+G.login+'/'+G.repo+path,{...(opt||{}),headers:{Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
