@@ -763,6 +763,135 @@ button.lp-c:active{transform:scale(.99)}
 /* v225 · cartas sin foto: dorso de PokeIndex */
 .slot .nm{background:radial-gradient(ellipse at 50% 35%,#2a2620,#111014 72%);border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.4);color:#ece9e2!important;font-weight:800!important;line-height:1.2}
 .slot .nm::before{content:"";position:absolute;inset:4px;border:1px dashed rgba(233,196,106,.25);border-radius:4px;pointer-events:none}
+
+/* v239 · novedades del ordenador */
+.nv-cr{display:inline-grid;place-items:center;flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 70%,#fff 10%),color-mix(in srgb,var(--rc) 55%,#000) 80%);box-shadow:inset 0 0 0 1.5px #E9C46A,0 0 0 1px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.45);vertical-align:middle}
+.nv-cr b{font:800 8.5px/1 'Outfit','Manrope',serif;color:#fff3cf;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+/* tarjeta Idiomas */
+.lp-lang .nv-lg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;margin-top:10px}
+.nv-li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 4px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:#f1ece2;min-width:0;font:inherit}
+.nv-li:active{background:rgba(233,196,106,.08);border-color:rgba(233,196,106,.45)}
+.lg-fl{display:inline-block;flex:0 0 auto;width:32px;height:21px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 3px 10px rgba(0,0,0,.45);vertical-align:middle}
+.lg-fl svg{display:block;width:100%;height:100%}
+.nv-li b{font:800 24px/1 'Outfit','Manrope',sans-serif;font-variant-numeric:tabular-nums}
+.nv-li small{font:600 11px 'Plus Jakarta Sans','Manrope',sans-serif;color:#c9c1b1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nv-li em{font:700 10.5px 'Outfit','Manrope',sans-serif;font-style:normal;color:#9a917f}
+.nv-lg.many .nv-li{padding:8px 3px 7px;gap:3px}.nv-lg.many .lg-fl{width:24px;height:16px}.nv-lg.many .nv-li b{font-size:18px}.nv-lg.many .nv-li small{font-size:10px}.nv-lg.many .nv-li em{font-size:9.5px}
+.nv-mix{margin-top:10px;display:flex;gap:2px;height:6px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.05)}.nv-mix i{display:block;min-width:3px}
+.nv-leg{display:flex;justify-content:space-between;margin-top:6px;font:500 11px 'Plus Jakarta Sans','Manrope',sans-serif;color:#9a917f}
+.nv-ltabs .lp-rtab .lg-fl{width:22px;height:15px;border-radius:3px}
+/* chapa de rareza en la casilla */
+.slot{position:relative}
+.slot>.nv-grr{position:absolute;top:3px;left:3px;z-index:6;line-height:1;pointer-events:none}
+.slot>.nv-grr>i{display:block;font:800 7.5px/1 'Outfit','Manrope',sans-serif;font-style:normal;letter-spacing:.04em;color:#141214;background:var(--rc,#8b857a);padding:2px 4px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.slot>.nv-grr>i.nd{background:#d63a3a;color:#fff;letter-spacing:.05em;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 1px 6px rgba(214,58,58,.55)}
+.alb .slot>.nv-grr>i,.bnd .slot>.nv-grr>i{font-size:8.5px;padding:2px 5px}
+.slot.off>.nv-grr{opacity:.35}
+/* huecos vacíos: el número en romano, grabado */
+.slot.empty[data-rn]{position:relative}
+.slot.empty[data-rn]::after{content:attr(data-rn);position:absolute;inset:0;display:grid;place-items:center;font:800 15px 'Outfit','Manrope',serif;letter-spacing:.06em;color:rgba(255,255,255,.07);text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.04);pointer-events:none}
+/* ficha */
+.chip.nv-lc,.chip.nv-rc{display:inline-flex;align-items:center;gap:6px}
+.chip.nv-lc .lg-fl{width:18px;height:12px;border-radius:2px}
+.chip.nv-rc .nv-cr{width:17px;height:17px}.chip.nv-rc .nv-cr b{font-size:7.5px}
+.chip.nv-rr{display:inline-flex;align-items:center;gap:6px;border-color:color-mix(in srgb,var(--rc,#8b857a) 50%,transparent)}
+.chip.nv-rr i{font:800 10px/1 'Outfit','Manrope',sans-serif;font-style:normal;color:#141214;background:var(--rc);padding:2px 5px;border-radius:5px}
+.chip.nv-rr.nd{background:#d63a3a;border-color:#d63a3a;color:#fff;font-weight:800;letter-spacing:.05em}
+.nv-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.nv-lb{position:relative;display:flex;align-items:center;justify-content:center;height:40px;padding:0 8px;border-radius:11px;background:#23211c;border:1px solid rgba(255,203,5,.3);color:#FFE27A;font:800 12.5px 'Plus Jakarta Sans','Manrope',sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-lb:active{background:#2e2b22}
+.nv-lb.own::after{content:"";position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:#E9C46A}
+/* álbum: escudo de la región en el título */
+.alb-ttl b .nv-cr{width:22px;height:22px;margin-right:8px}.alb-ttl b .nv-cr b{font-size:9px}
+
+/* v239 · botón de modo junto al logo */
+.hz-lw{position:relative;flex:0 0 auto}
+.hz-btn{position:absolute;top:-2px;right:-14px;z-index:5;display:flex;align-items:center;justify-content:center;gap:5px;height:30px;min-width:30px;padding:0 8px;border-radius:999px;border:1px solid rgba(233,196,106,.45);background:rgba(20,19,16,.92);color:#FFE27A;font:800 10.5px 'Plus Jakarta Sans','Manrope',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hz-btn svg{width:16px;height:16px;flex:0 0 auto}
+.hz-btn span{display:none}
+.hz-btn:active{transform:scale(.95)}
+/* aviso de girar */
+.hz-rot{display:none}
+body.hz-port .hz-rot{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#1d1a15,#0b0c10 70%);color:#f1ece2}
+.hz-ph{width:84px;height:84px;color:#E9C46A;animation:hzTurn 2.2s ease-in-out infinite}.hz-ph svg{width:100%;height:100%}
+@keyframes hzTurn{0%,25%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
+.hz-rot b{font:800 22px 'Outfit','Manrope',sans-serif}.hz-rot small{color:#9a917f;font-size:13px;max-width:260px;line-height:1.4}
+.hz-back{margin-top:14px;height:42px;padding:0 18px;border-radius:12px;border:1px solid rgba(233,196,106,.45);background:#23211c;color:#FFE27A;font:800 13px 'Plus Jakarta Sans','Manrope',sans-serif}
+.hz-nb{display:none}
+
+/* ===== modo horizontal ===== */
+html.hz{--rail:68px}
+html.hz body{padding-left:calc(var(--rail) + env(safe-area-inset-left))}
+html.hz nav{top:0;right:auto;bottom:0;width:calc(var(--rail) + env(safe-area-inset-left));flex-direction:column;justify-content:center;gap:4px;padding:8px 0 8px env(safe-area-inset-left);border-top:0!important;border-right:1px solid rgba(255,255,255,.08)}
+html.hz nav button{flex:0 0 auto;height:56px;font-size:10px}
+html.hz nav button i{font-size:18px}
+html.hz nav .hz-nb{display:flex;margin-top:auto;color:#E9C46A}
+html.hz nav .hz-nb i svg{width:20px;height:20px}
+html.hz body.in-spread nav{display:flex}
+html.hz main{padding:0 14px 16px;max-width:none}
+html.hz header{padding:8px 14px 6px}
+html.hz .bnav{display:none}
+/* inicio con la composición del ordenador */
+html.hz .hz-home{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+html.hz .hz-top{display:flex;align-items:center;gap:14px}
+html.hz .hz-top .lp-hero{flex:1 1 auto;margin:0;min-width:0}
+html.hz .hz-top .lp-hero .lp-logo video{width:84px}
+html.hz .hz-top .lp-tt h1{font-size:24px}
+html.hz .hz-top .lp-tt p{display:none}
+html.hz .hz-top .lp-ksel{flex:0 0 auto;margin:0;flex-direction:column;align-items:flex-end;gap:4px}
+html.hz .hz-top .lp-ksel .lp-sec{font-size:9.5px}
+html.hz body.lp-on header{display:none}
+html.hz .hz-lw{display:flex;align-items:center;gap:8px}
+html.hz .hz-btn{position:static;height:30px}
+html.hz .hz-btn span{display:inline}
+html.hz .hz-kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;gap:10px;align-items:stretch}
+html.hz .hz-kpis>.lp-c{margin:0;padding:12px 14px;min-width:0}
+html.hz .hz-kpis .lp-big{font-size:26px}
+html.hz .hz-kpis .lp-mid{font-size:21px}
+html.hz .hz-kpis .lp-col{position:relative;padding-bottom:12px}
+html.hz .hz-kpis .lp-col>*:not(.lp-spw){position:relative;z-index:1}
+html.hz .hz-kpis .lp-col>.lp-spw{position:absolute;right:0;bottom:0;width:58%;height:52px;margin:0;opacity:.75}
+html.hz .hz-kpis .lp-cards{gap:10px}
+html.hz .hz-kpis .lp-ring{transform:scale(.72);margin:-10px -12px}
+html.hz .hz-kpis .lp-cards .lp-d,html.hz .hz-kpis .lp-cards .lp-go{font-size:11px}
+html.hz .hz-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:start}
+html.hz .hz-l,html.hz .hz-r{display:flex;flex-direction:column;gap:10px;min-width:0}
+html.hz .hz-l>.lp-c,html.hz .hz-r>.lp-c{margin:0}
+html.hz .hz-l .lp-shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 12px}
+html.hz .hz-l .lp-bcap b{font-size:12px}html.hz .hz-l .lp-bcap span,html.hz .hz-l .lp-bcap small{font-size:10px}
+html.hz .hz-l .lp-rg{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+html.hz .hz-l .lp-ri{padding:7px 2px 6px;gap:3px}
+html.hz .hz-r .lp-jtop .lp-jph{width:78px}
+html.hz .hz-r .qz-go{margin:0}
+html.hz .lp-sum{max-width:none}
+/* listas y binder: en dos columnas, como el índice del ordenador */
+html.hz .lp-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+html.hz .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.hz .list>*{margin:0!important}
+html.hz .rk-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+html.hz .grid.auto{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+/* álbum: cifras de la doble página arriba, como la cabecera del ordenador */
+.hz-st{display:none}
+html.hz .alb .hz-st{display:flex;flex:0 0 auto;margin-left:6px;border-radius:12px;background:rgba(14,14,16,.78);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+html.hz .hz-sc{display:flex;flex-direction:column;justify-content:center;padding:4px 10px;min-width:0}
+html.hz .hz-sc+.hz-sc{border-left:1px solid rgba(255,255,255,.07)}
+html.hz .hz-sc span{font:800 8.5px 'Outfit','Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a917f}
+html.hz .hz-sc b{font:800 13px 'Outfit','Manrope',sans-serif;font-variant-numeric:tabular-nums;color:#f1ece2;white-space:nowrap}
+html.hz .hz-sc.pos b{color:#4fd27a}html.hz .hz-sc.neg b{color:#ff7b6b}html.hz .hz-sc.miss b{color:#ff8a7a}
+html.hz .sheet,html.hz #sheet{left:0}
+html.hz .hz-l .lp-bcap .r1{flex-direction:column;align-items:flex-start;gap:1px}
+html.hz .hz-r .lp-jr{grid-template-columns:16px minmax(0,1fr) 64px 46px;gap:6px}
+html.hz .hz-r .lp-jr .lp-jth{display:none}
+html.hz .hz-r .lp-jtop .lp-jtx b{font-size:16px}html.hz .hz-r .lp-jtop .lp-jtx strong{font-size:22px}
+html.hz .hz-kpis .lp-cards .lp-go{white-space:nowrap}
+/* álbum en horizontal: filtros compactos (punto y número; el activo con su nombre) para que quepan título y cifras */
+html.hz .alb-top{gap:8px}
+html.hz .alb-ttl{flex:1 1 150px;min-width:120px}
+html.hz .alb-top .fs-chips{max-width:none;flex:0 1 auto;min-width:0}
+html.hz .alb-top .fs-chips button{padding:5px 8px;gap:4px}
+html.hz .alb-top .fs-chips button:not(.on) span{display:none}
+html.hz .alb-top .hz-st{order:5}
+html.hz .alb-top .alb-fs{order:6}
 </style></head>
 <body>
 <div id="lock">
@@ -1824,6 +1953,147 @@ addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||im.da
   im.dataset.piback='1';const x=String(im.alt||s.getAttribute('aria-label')||'').replace(/[&<>"]/g,'');const nm=x.replace(/\s*\(.*\)\s*$/,'');
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="419" viewBox="0 0 300 419"><defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#2c2720"/><stop offset="1" stop-color="#111014"/></radialGradient></defs><rect width="300" height="419" rx="16" fill="url(#g)"/><rect x="5" y="5" width="290" height="409" rx="13" fill="none" stroke="#E9C46A" stroke-opacity=".45" stroke-width="3"/><rect x="16" y="16" width="268" height="387" rx="9" fill="none" stroke="#E9C46A" stroke-opacity=".22" stroke-width="2" stroke-dasharray="7 6"/><circle cx="150" cy="190" r="40" fill="none" stroke="#E9C46A" stroke-opacity=".5" stroke-width="3"/><text x="150" y="290" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="24" fill="#f1ece2">${nm.slice(0,18)}</text></svg>`;
   im.removeAttribute('srcset');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)},true);
+
+/* ===================== v239 · novedades del ordenador en el móvil ===================== */
+const NV_REG=['KANTO','JOTHO','HOENN','SINNOH','TESELIA','KALOS','ALOLA','GALAR','PALDEA'];
+const nvRoman=n=>{const T=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='';for(const[v,s]of T)while(n>=v){r+=s;n-=v}return r};
+/* escudo de región (el mismo estilo que el índice del ordenador) */
+function nvCrest(name,col){const k=NV_REG.indexOf(String(name||'').trim().toUpperCase());const s=el('span','nv-cr');s.style.setProperty('--rc',col||'#ffcb05');
+  const t=String(name||'').trim();s.appendChild(el('b',null,k>=0?nvRoman(k+1):/^vault/i.test(t)?'V':/^portada/i.test(t)?'★':(t[0]||'·').toUpperCase()));return s}
+/* binders elegidos en «Tus cifras» */
+const nvSel=()=>{const sel=kpiSel();return D.binders.filter(b=>sel.includes(b.id))};
+const nvSelName=()=>{const L=nvSel();return !L.length?'Ningún binder':L.length===D.binders.length?'Todos los binders':L.map(b=>b.name).join(' + ')};
+const nvRarCode=c=>c.rr&&c.rr!=='—'?(LP_RAR.some(d=>d[0]===c.rr)?c.rr:'OTRAS'):null;
+
+/* ---- rarezas: de los binders elegidos arriba ---- */
+function lpRarData(){const L=[];let total=0;nvSel().forEach(b=>b.pages.forEach((pg,p)=>{if(!p)return;pg.forEach((c,i)=>{if(!c||!lpHave(c)||!langOk(c))return;total++;const k=nvRarCode(c);if(k)L.push({b,p,i,c,rar:k})})}));return{L,total}}
+function lpRarView(v){setHead('Tus rarezas','Cartas de '+nvSelName(),true);const {L}=lpRarData();
+  const codes=LP_RAR.map(d=>d[0]).filter(k=>L.some(x=>x.rar===k));if(!codes.includes(LP_RCUR))LP_RCUR=codes[0];
+  const tabs=el('div','lp-rtabs');codes.forEach(k=>{const d=LP_RAR.find(y=>y[0]===k);const b=el('button','lp-rtab'+(k===LP_RCUR?' on':''));b.type='button';b.style.setProperty('--rc',d[2]);
+    b.append(el('i',null,k),el('span',null,String(L.filter(x=>x.rar===k).length)));b.onclick=()=>{LP_RCUR=k;const y=scrollY;render();scrollTo(0,y)};tabs.appendChild(b)});v.appendChild(tabs);
+  setTimeout(()=>{const on=tabs.querySelector('.on');if(on)tabs.scrollLeft=on.offsetLeft-tabs.clientWidth/2+on.clientWidth/2},0);
+  const tools=el('div','lp-tools');tools.appendChild(lpSortSeg(LP_RBY,k=>{LP_RBY=k;render()}));v.appendChild(tools);
+  const d=LP_RAR.find(y=>y[0]===LP_RCUR)||LP_RAR[LP_RAR.length-1];const A=lpSort(L.filter(x=>x.rar===LP_RCUR),LP_RBY);
+  const sm=lpSum(A,[d[1],`${A.length} ${A.length===1?'carta':'cartas'}`]);sm.firstChild.classList.add('rr');sm.style.setProperty('--rc',d[2]);v.appendChild(sm);
+  v.appendChild(lpRows(A,{empty:'No hay cartas con rareza en los binders elegidos.'}))}
+
+/* ---- idiomas ---- */
+const LG_DEF=[['JA','Japonés','#e8e2d6'],['EN','Inglés','#6f8fd8'],['ES','Español','#f2b632'],['ZH','Chino','#de4a3a'],['KO','Coreano','#8fb0e8'],['FR','Francés','#5b8def'],['DE','Alemán','#e0b23c'],['IT','Italiano','#4fb06d'],['PT','Portugués','#3fa36a'],['TH','Tailandés','#9a7fe0'],['ID','Indonesio','#e06a6a'],['RU','Ruso','#7aa0d8'],['OT','Otros idiomas','#8b857a']];
+const LG_X={};
+const lgInfo=k=>LG_DEF.find(d=>d[0]===k)||(String(k).startsWith('X:')?[k,LG_X[k]||k.slice(2),'#a39b8b']:LG_DEF[LG_DEF.length-1]);
+function lgCode(c){const raw=String(c.lang||'Japonés').trim();const t=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/^(ja|jp|japon|japanese)/.test(t))return 'JA';if(/^(en|ingl|english)/.test(t))return 'EN';if(/^(es|espa|castell|spanish)/.test(t))return 'ES';if(/^(zh|cn|chin)/.test(t))return 'ZH';if(/^(ko|kr|corea|korean)/.test(t))return 'KO';
+  if(/^(fr|franc|french)/.test(t))return 'FR';if(/^(de|ger|alem|german)/.test(t))return 'DE';if(/^(it|ital)/.test(t))return 'IT';if(/^(pt|portu|brasil)/.test(t))return 'PT';if(/^(th|tai|thai)/.test(t))return 'TH';if(/^(id|indon)/.test(t))return 'ID';if(/^(ru|rus)/.test(t))return 'RU';
+  if(!t||/^(otro|otra|—|-)$/.test(t))return 'OT';const k='X:'+t;if(!LG_X[k])LG_X[k]=raw.charAt(0).toUpperCase()+raw.slice(1);return k}
+const LG_FLAG={
+  JA:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#f6f3ee"/><circle cx="15" cy="10" r="6" fill="#c8102e"/></svg>',
+  EN:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>',
+  ES:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
+  ZH:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon fill="#ffde00" points="6,3 6.9,5.6 9.7,5.6 7.4,7.2 8.3,9.8 6,8.2 3.7,9.8 4.6,7.2 2.3,5.6 5.1,5.6"/><circle cx="11" cy="3" r=".9" fill="#ffde00"/><circle cx="13" cy="5.2" r=".9" fill="#ffde00"/><circle cx="13" cy="8" r=".9" fill="#ffde00"/><circle cx="11" cy="10" r=".9" fill="#ffde00"/></svg>',
+  KO:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0z" fill="#cd2e3a"/><path d="M10.5 10a4.5 4.5 0 0 0 9 0z" fill="#0047a0"/><g fill="#111"><rect x="3" y="3" width="4" height="1"/><rect x="3" y="5" width="4" height="1"/><rect x="23" y="14" width="4" height="1"/><rect x="23" y="16" width="4" height="1"/></g></svg>',
+  FR:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg>',
+  DE:'<svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#111"/><rect y="6.6" width="30" height="7" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></svg>',
+  IT:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>',
+  PT:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="#ffe000"/><circle cx="12" cy="10" r="2.2" fill="#da291c"/></svg>',
+  TH:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#a51931"/><rect y="3.3" width="30" height="13.4" fill="#f4f5f8"/><rect y="6.7" width="30" height="6.6" fill="#2d2a4a"/></svg>',
+  ID:'<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/></svg>',
+  RU:'<svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#fff"/><rect y="6.6" width="30" height="7" fill="#0039a6"/><rect y="13.3" width="30" height="6.7" fill="#d52b1e"/></svg>',
+  OT:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#2a2823"/><circle cx="15" cy="10" r="6" fill="none" stroke="#c9c1b1" stroke-width="1.2"/><path d="M9 10h12M15 4c-3 3-3 9 0 12M15 4c3 3 3 9 0 12" fill="none" stroke="#c9c1b1" stroke-width="1"/></svg>'};
+const lgFlag=k=>{const s=el('span','lg-fl');s.innerHTML=LG_FLAG[k]||LG_FLAG.OT;return s};
+function nvLangData(){const L=[];nvSel().forEach(b=>b.pages.forEach((pg,p)=>{if(!p)return;pg.forEach((c,i)=>{if(!c||!lpHave(c))return;L.push({b,p,i,c,lg:lgCode(c)})})}));return L}
+const lgCodes=L=>{const n={};L.forEach(x=>n[x.lg]=(n[x.lg]||0)+1);return [...LG_DEF.map(d=>d[0]).filter(k=>n[k]),...Object.keys(n).filter(k=>k.startsWith('X:')).sort((a,b)=>n[b]-n[a])]};
+let LP_LCUR=null,LP_LBY='val';
+function nvLangCard(){const L=nvLangData();if(!L.length)return null;const codes=lgCodes(L),tot=L.length;const cnt={};L.forEach(x=>cnt[x.lg]=(cnt[x.lg]||0)+1);
+  const c=lpCard('lp-lang',null);const hd=el('div','lp-k');hd.append(el('span',null,'IDIOMAS'),el('small',null,`${codes.length} ${codes.length===1?'idioma':'idiomas'}`));c.appendChild(hd);
+  const g=el('div','nv-lg'+(codes.length>3?' many':''));g.style.setProperty('--n',codes.length<=3?codes.length:codes.length<=6?3:4);
+  codes.forEach(k=>{const d=lgInfo(k),n=cnt[k];const b=el('button','nv-li');b.type='button';b.append(lgFlag(k),el('b',null,String(n)),el('small',null,d[1]),el('em',null,n*100/tot<1?'<1%':Math.round(n*100/tot)+'%'));
+    b.onclick=()=>{LP_LCUR=k;go(x=>lpLangView(x))};g.appendChild(b)});c.appendChild(g);
+  const mix=el('div','nv-mix');codes.forEach(k=>{const i=el('i');i.style.flex=String(cnt[k]);i.style.background=lgInfo(k)[2];mix.appendChild(i)});c.appendChild(mix);
+  const top=codes.slice().sort((a,b)=>cnt[b]-cnt[a])[0];const lg=el('div','nv-leg');lg.append(el('span',null,`${Math.round(cnt[top]*100/tot)}% ${lgInfo(top)[1].toLowerCase()}`),el('span',null,`${tot} ${tot===1?'carta':'cartas'}`));c.appendChild(lg);
+  return c}
+function lpLangView(v){setHead('Tus idiomas','Cartas de '+nvSelName(),true);const L=nvLangData();const codes=lgCodes(L);if(!codes.includes(LP_LCUR))LP_LCUR=codes[0];
+  const tabs=el('div','lp-rtabs nv-ltabs');codes.forEach(k=>{const b=el('button','lp-rtab'+(k===LP_LCUR?' on':''));b.type='button';b.style.setProperty('--rc',lgInfo(k)[2]);
+    b.append(lgFlag(k),el('span',null,String(L.filter(x=>x.lg===k).length)));b.title=lgInfo(k)[1];b.onclick=()=>{LP_LCUR=k;const y=scrollY;render();scrollTo(0,y)};tabs.appendChild(b)});v.appendChild(tabs);
+  setTimeout(()=>{const on=tabs.querySelector('.on');if(on)tabs.scrollLeft=on.offsetLeft-tabs.clientWidth/2+on.clientWidth/2},0);
+  const tools=el('div','lp-tools');tools.appendChild(lpSortSeg(LP_LBY,k=>{LP_LBY=k;render()}));v.appendChild(tools);
+  const d=lgInfo(LP_LCUR||'OT');const A=lpSort(L.filter(x=>x.lg===LP_LCUR),LP_LBY);
+  const sm=lpSum(A,[d[1],`${A.length} ${A.length===1?'carta':'cartas'}`]);sm.firstChild.classList.add('rr');sm.style.setProperty('--rc',d[2]);v.appendChild(sm);
+  v.appendChild(lpRows(A,{empty:'No hay cartas en este idioma.'}))}
+/* la tarjeta va justo debajo de «Tus rarezas» */
+{const _h=home;home=function(v){_h(v);try{const c=nvLangCard();if(c){const at=v.querySelector('.lp-rar')||v.querySelector('.lp-bind');if(at)at.after(c);else v.appendChild(c)}}catch(e){console.error(e)}}}
+
+/* ---- casillas: chapa de rareza (NO DATA en rojo si falta) y huecos vacíos en romano ---- */
+{const _se=slotEl;slotEl=function(x,ctx){const s=_se(x,ctx);try{
+    if(x.c){if(x.b&&x.b.kind!=='ventas'&&x.c.rr!=='—'){const k=nvRarCode(x.c);const w=el('span','nv-grr');const i=el('i');
+        if(k){const d=LP_RAR.find(q=>q[0]===k);i.textContent=k;i.style.setProperty('--rc',d?d[2]:'#8b857a')}else{i.textContent='NO DATA';i.className='nd'}w.appendChild(i);s.appendChild(w)}}
+    else if(typeof x.i==='number')s.dataset.rn=nvRoman(x.i+1)}catch(e){}return s}}
+
+/* ---- ficha: idioma con bandera, rareza, y «Ver en CardMarket» / «Ver en CollectHolo» ---- */
+const nvName=n=>String(n||'').replace(/\s*\([^)]*\)\s*$/,'').trim();
+const nvCM=c=>c.cm||'https://www.cardmarket.com/es/Pokemon/Products/Search?searchString='+encodeURIComponent(nvName(c.n));
+const nvCH=c=>c.ch||'https://www.collectholo.com/explore?q='+encodeURIComponent(nvName(c.n));
+function nvFicha(P,y){const c=y.c;const ch=P.querySelector('.bs-head .chips');
+  if(ch){[...ch.children].forEach(x=>{if(c.lang&&x.textContent===c.lang){x.classList.add('nv-lc');x.prepend(lgFlag(lgCode(c)))}else if(c.reg&&x.textContent===c.reg){const col=(y.b.colors||[])[Math.floor(y.p/2)];x.classList.add('nv-rc');x.prepend(nvCrest(c.reg,col))}});
+    if(y.b.kind!=='ventas'){const k=nvRarCode(c);const r=el('span','chip nv-rr');if(c.rr==='—')r.textContent='Sin rareza';else if(k){const d=LP_RAR.find(q=>q[0]===k);r.append(el('i',null,k),document.createTextNode(k==='OTRAS'&&c.rr!=='OTRAS'?c.rr:(d?d[1]:c.rr)));r.style.setProperty('--rc',d?d[2]:'#8b857a')}else{r.classList.add('nd');r.textContent='NO DATA'}
+      const st=ch.querySelector('.chip');if(st)st.after(r);else ch.prepend(r)}}
+  const lk=el('div','nv-links');const mk=(cls,t,u,own)=>{const a=el('a','nv-lb '+cls+(own?' own':''));a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;a.onclick=e=>e.stopPropagation();a.title=own?'Enlace exacto guardado en el ordenador':'Busca la carta por su nombre';return a};
+  lk.append(mk('ch','Ver en CollectHolo',nvCH(c),!!c.ch),mk('cm','Ver en CardMarket',nvCM(c),!!c.cm));
+  const pr=P.querySelector('.bs-head .bs-price');if(pr)pr.after(lk);else P.querySelector('.bs-head')?.appendChild(lk);
+  P.querySelectorAll('.bs-acts a.cm').forEach(a=>a.remove())}
+{const _bp=bsPanel;bsPanel=function(o,y){const P=_bp(o,y);try{nvFicha(P,y)}catch(e){console.error(e)}return P}}
+
+/* ===================== v239 · modo horizontal: PokeIndex como en el ordenador ===================== */
+const HZK='pi-movil-hz';let HZ=!!LS.get(HZK,false),HZ_AUTO=null;
+const HZ_IC={rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2.2"/><path d="M17 12.5h.01"/><path d="M8 3.5a8 8 0 0 1 8 0M14.5 2l1.6 1.5-1.6 1.5"/></svg>',
+  ver:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M12 18h.01"/></svg>'};
+function hzPort(){document.body.classList.toggle('hz-port',HZ&&!isLand())}
+function hzApply(){document.documentElement.classList.toggle('hz',HZ);hzPort();hzRail()}
+async function hzLock(on){try{if(on){const de=document.documentElement;if(!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+      if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape').catch(()=>{})}
+    else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen().catch(()=>{})}}catch(e){}}
+function hzSet(on){HZ=!!on;LS.set(HZK,HZ);try{if(ALB)albumClose()}catch(e){}ALB_NO=HZ?false:ALB_NO;hzApply();hzLock(HZ);stack=[];render();scrollTo(0,0);
+  if(navigator.vibrate)navigator.vibrate(10);mtoast(HZ?'Modo horizontal · gira el móvil':'Modo vertical')}
+function hzBtn(){const b=el('button','hz-btn');b.type='button';b.innerHTML=(HZ?HZ_IC.ver:HZ_IC.rot)+`<span>${HZ?'Vertical':'Horizontal'}</span>`;
+  b.title=HZ?'Volver al modo vertical':'Modo horizontal: como en el ordenador';b.setAttribute('aria-label',b.title);b.onclick=e=>{e.stopPropagation();hzSet(!HZ)};return b}
+/* aviso de girar el móvil */
+function hzRot(){if(document.getElementById('hzRot'))return;const o=el('div','hz-rot');o.id='hzRot';const ph=el('div','hz-ph');ph.innerHTML=HZ_IC.rot;
+  const back=el('button','hz-back','Volver al modo vertical');back.type='button';back.onclick=()=>hzSet(false);
+  o.append(ph,el('b',null,'Gira el móvil'),el('small',null,'El modo horizontal se ve como PokeIndex en el ordenador.'),back);document.body.appendChild(o)}
+/* barra lateral (las pestañas de abajo pasan a la izquierda) */
+function hzRail(){const nav=document.querySelector('nav');if(!nav)return;let b=nav.querySelector('.hz-nb');
+  if(HZ&&!b){b=el('button','hz-nb');b.type='button';b.innerHTML='<i>'+HZ_IC.ver+'</i>Vertical';b.onclick=()=>hzSet(false);nav.appendChild(b)}else if(!HZ&&b)b.remove()}
+
+/* ---- inicio: botón junto al logo y, en horizontal, la composición del ordenador ---- */
+function hzHome(v){const q=s=>v.querySelector(':scope>'+s);const hero=q('.lp-hero'),ks=q('.lp-ksel'),col=q('.lp-col'),two=q('.lp-2'),cards=q('.lp-cards'),bind=q('.lp-bind'),rar=q('.lp-rar'),lang=q('.lp-lang'),gems=q('.lp-gems'),pend=q('.lp-pend'),qz=q('.qz-go'),foot=q('.foot');
+  const top=el('div','hz-top');if(hero)top.appendChild(hero);if(ks)top.appendChild(ks);
+  const kp=el('div','hz-kpis');[col,...(two?[...two.children]:[]),cards].forEach(x=>x&&kp.appendChild(x));if(two)two.remove();
+  const L=el('div','hz-l'),R=el('div','hz-r');[bind,rar,pend].forEach(x=>x&&L.appendChild(x));[lang,gems,qz].forEach(x=>x&&R.appendChild(x));
+  const m=el('div','hz-main');m.append(L,R);const g=el('div','hz-home');g.append(top,kp,m);v.prepend(g);if(foot)v.appendChild(foot)}
+{const _h=home;home=function(v){_h(v);try{const lg=v.querySelector('.lp-hero .lp-logo');if(lg){const w=el('div','hz-lw');lg.before(w);w.append(lg,hzBtn())}if(HZ)hzHome(v)}catch(e){console.error(e)}}}
+
+/* ---- abrir un binder en horizontal: directamente la doble página (el álbum), como en el ordenador ---- */
+{const _ob=openBinder;openBinder=function(cv,b){HZ_AUTO=b&&b.id;return _ob.apply(this,arguments)}}
+{const _so=spineOpen;spineOpen=function(sp,b){HZ_AUTO=b&&b.id;return _so.apply(this,arguments)}}
+{const _b=binder;binder=function(v,b){_b(v,b);if(HZ&&HZ_AUTO===b.id){HZ_AUTO=null;const last=Math.max(0,Math.min(LS.get('pi-movil-last:'+b.id,1)||1,spreadCount(b)-1));
+    setTimeout(()=>{if(!ALB&&isLand())albumOpen(b,last,true)},220)}}}
+
+/* ---- álbum: escudo de la región y, en horizontal, las cifras de la doble página como la cabecera del ordenador ---- */
+function hzSpStats(b,sp){let v=0,g=0,n=0,miss=0,pf=0,inv=0;[sp*2,sp*2+1].forEach(p=>{if(p<1||!b.pages[p]||mobOff(b,p))return;b.pages[p].forEach(c=>{if(!c||!langOk(c))return;n++;const a=num(c.pc),bp=num(c.pp);
+    if(c.st==='no-comprada'){miss+=a||0}else{if(c.st==='obtenida')g++;v+=a||0;if(a!==null&&bp!==null){pf+=a-bp;inv+=bp}}})});return{v,g,n,miss,pf,inv}}
+{const _ao=albumOpen;albumOpen=function(b,sp,user){_ao.apply(this,arguments);const st=ALB;if(!st||st.b!==b)return;try{
+    const tb=st.o.querySelector('.alb-ttl b'),top=st.o.querySelector('.alb-top');if(!tb)return;const box=el('div','hz-st');if(top)top.appendChild(box);
+    const fix=()=>{const i=st.sp;const t=tb.textContent.trim();const dot=tb.querySelector(':scope>i');if(dot)dot.replaceWith(nvCrest(i===0?'Portada':t,b.colors[i]));
+      if(b.kind==='ventas'||i===0){box.innerHTML='';return}const s=hzSpStats(b,i);box.innerHTML='';
+      const cell=(k,val,cls)=>{const d=el('div','hz-sc '+(cls||''));d.append(el('span',null,k),el('b',null,val));box.appendChild(d)};
+      cell('Valor',eur(s.v));cell('Profit',(s.pf>=0?'+':'−')+eur(Math.abs(s.pf)),s.pf>=0?'pos':'neg');cell('Me falta',eur(s.miss),'miss')};
+    st.o.querySelectorAll('.alb-scrub button').forEach((x,k)=>{const d=x.querySelector('i');if(d)d.replaceWith(nvCrest(k===0?'Portada':b.titles[k],b.colors[k]))});
+    fix();const mo=new MutationObserver(()=>{mo.disconnect();fix();mo.observe(tb,{childList:true})});mo.observe(tb,{childList:true});
+  }catch(e){console.error(e)}}}
+
+/* ---- arranque del modo ---- */
+matchMedia('(orientation:landscape)').addEventListener('change',()=>{hzPort();if(HZ&&!ALB&&document.body.classList.contains('lp-on')){const y=scrollY;render();scrollTo(0,y)}});
+hzRot();hzApply();
+{const _r=render;render=function(){_r();hzRail()}}
 
 /* ---------- arranque ---------- */
 (async()=>{try{META=await getMeta()}catch(e){$('#perr').textContent=e.message;$('#lf').classList.add('hide');return}
