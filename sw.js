@@ -11,5 +11,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
         const net=fetch(r.url,{cache:'no-store'}).then(res=>{if(res.ok)c.put(key,res.clone());return res});
         if(hit){e.waitUntil(net.catch(()=>{}));return hit}return net.catch(()=>new Response('',{status:504}))})));return}
     e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(key,cp))}return res}).catch(()=>caches.open(C).then(c=>c.match(key)).then(x=>x||new Response('',{status:504}))));return}
+  /* v253 · letras de Google guardadas en el móvil: la app se ve igual sin conexión */
+  if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(C).then(c=>c.match(r.url).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r.url,res.clone());return res}))));return}
   if(/(^|\.)tcgdex\.net$/.test(u.hostname)&&/\.(webp|png|jpg|jpeg)$/i.test(u.pathname)){
     e.respondWith(caches.open(C).then(c=>c.match(r.url).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r.url,res.clone());return res}))))}});

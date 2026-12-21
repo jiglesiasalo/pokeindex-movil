@@ -1126,6 +1126,41 @@ html.nv-lowq :is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i::before{animation:none!i
 /* 15 · número de hoja grabado */
 .alb-pn{font:700 10px/1 'Cinzel','Trajan Pro',Georgia,serif!important;letter-spacing:.14em;color:rgba(233,196,106,.55)!important;text-shadow:0 1px 0 rgba(0,0,0,.75),0 -1px 0 rgba(255,240,200,.14);bottom:4px!important}
 .alb-pn::before,.alb-pn::after{content:'—';margin:0 .35em;opacity:.55;letter-spacing:0}
+
+/* ===== v253 · ronda 5 del móvil ===== */
+/* 8 · sugerencias de Pokémon */
+.nv-sug{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}.nv-sug:empty{display:none}
+.nv-sg{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 4px;border-radius:999px;background:#1b1c21;border:1px solid rgba(233,196,106,.3);color:#f3efe4}
+.nv-sg img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;margin:-4px -2px}
+.nv-sg b{font:800 12.5px 'Plus Jakarta Sans','Manrope',sans-serif}.nv-sg small{font-size:10.5px;color:#9a917f;font-weight:700}
+/* 9 · ventana de confirmación */
+.nv-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);animation:fi .2s}
+.nv-mdc{width:min(380px,100%);padding:20px 18px 16px;border-radius:18px;background:#15161b;border:1px solid rgba(233,196,106,.45);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.nv-mdc b{display:block;font:800 17px 'Plus Jakarta Sans','Manrope',sans-serif;color:#f3efe4;margin-bottom:6px}.nv-mdc p{margin:0 0 16px;color:#a69f90;font-size:13.5px;line-height:1.45}
+.nv-mdb{display:flex;gap:10px;justify-content:flex-end}.nv-mdb button{height:42px;padding:0 18px;border-radius:12px;font-weight:800;border:1px solid rgba(233,196,106,.4);background:transparent;color:#FFE27A}
+.nv-mdb .nv-mok{background:linear-gradient(180deg,#FFD84A,#E9B400);color:#17130a;border:0}
+/* 7 · Más por secciones */
+.nv-msec{font:800 10.5px 'Outfit','Manrope',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#E9C46A;margin:18px 4px 8px;display:flex;align-items:center;gap:10px}
+.nv-msec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(233,196,106,.35),transparent)}
+.nv-msec:first-child{margin-top:4px}
+.row.nv-apk{border-color:rgba(233,196,106,.55)!important;background:rgba(233,196,106,.08)!important}
+/* 11 · indicador que se desliza */
+nav.nv-slide button.on::after{display:none!important}
+.nv-ind{position:absolute;left:0;top:0;width:18px;height:2px;border-radius:2px;background:#FFCB05;box-shadow:0 0 8px rgba(255,203,5,.6);pointer-events:none;z-index:2;opacity:0;transition:transform .42s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+.nv-ind.v{width:3px;height:22px}
+nav button i.nv-pop{animation:nvPop .42s ease}
+@keyframes nvPop{40%{transform:scale(1.22) translateY(-2px)}100%{transform:none}}
+/* 12 · cabecera que se recoge */
+html:not(.hz) header{transition:padding .2s ease,background .2s ease}
+html:not(.hz) header h2{transition:font-size .2s ease}
+html:not(.hz) body.nv-hdc header{padding-top:6px;padding-bottom:6px;background:rgba(11,12,16,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(233,196,106,.18)}
+html:not(.hz) body.nv-hdc header h2{font-size:15px;font-family:'Cinzel','Trajan Pro',Georgia,serif;letter-spacing:.06em}
+html:not(.hz) body.nv-hdc header small{display:none}
+/* 13 · ✓ / ✕ al terminar de actualizar */
+.nv-mk{animation:nvMk .45s cubic-bezier(.3,1.5,.5,1)}.nv-mk.ok{color:#86dca0}.nv-mk.err{color:#ff8a7a}
+@keyframes nvMk{from{transform:scale(.3) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+/* 14 · esquinas grabadas en las tarjetas del inicio */
+.lp-c::after{content:'';position:absolute;inset:4px;pointer-events:none;z-index:3;opacity:.45;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Cg%20transform%3D%22%22%20fill%3D%22none%22%20stroke%3D%22%23E9C46A%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1.5%2011V5Q1.5%201.5%205%201.5H11%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M4.5%209V6.5Q4.5%204.5%206.5%204.5H9%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%2214%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%221.5%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") left top/15px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Cg%20transform%3D%22translate%2818%200%29%20scale%28-1%201%29%22%20fill%3D%22none%22%20stroke%3D%22%23E9C46A%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1.5%2011V5Q1.5%201.5%205%201.5H11%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M4.5%209V6.5Q4.5%204.5%206.5%204.5H9%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%2214%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%221.5%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") right top/15px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Cg%20transform%3D%22translate%280%2018%29%20scale%281%20-1%29%22%20fill%3D%22none%22%20stroke%3D%22%23E9C46A%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1.5%2011V5Q1.5%201.5%205%201.5H11%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M4.5%209V6.5Q4.5%204.5%206.5%204.5H9%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%2214%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%221.5%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") left bottom/15px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Cg%20transform%3D%22translate%2818%2018%29%20scale%28-1%20-1%29%22%20fill%3D%22none%22%20stroke%3D%22%23E9C46A%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1.5%2011V5Q1.5%201.5%205%201.5H11%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M4.5%209V6.5Q4.5%204.5%206.5%204.5H9%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%2214%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%221.5%22%20r%3D%22.9%22%20fill%3D%22%23E9C46A%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") right bottom/15px no-repeat}
 </style></head>
 <body>
 <div id="lock">
@@ -1228,7 +1263,7 @@ function search(v){setHead('Buscar','Todas tus cartas');
   const seg=el('div','seg');[['','Todas'],['obtenida','La tengo'],['comprada','Comprada'],['no-comprada','Me falta'],['fav','Favoritas']].forEach(([k,l])=>{const b=el('button',F.st===k?'on':'',l);b.onclick=()=>{F.st=k;render()};seg.appendChild(b)});v.appendChild(seg);
   const regs=[...new Set(allCards().map(x=>x.c.reg).filter(Boolean))];const rs=el('div','seg');[['','Todas las etiquetas'],...regs.map(r=>[r,r])].forEach(([k,l])=>{const b=el('button',F.reg===k?'on':'',l);b.onclick=()=>{F.reg=k;render()};rs.appendChild(b)});v.appendChild(rs);
   const box=el('div');v.appendChild(box);
-  const draw=()=>{box.innerHTML='';const s=F.q.trim().toLowerCase();const L=allCards().filter(x=>(!F.b||x.b.id===F.b)&&(!F.st||(F.st==='fav'?x.c.fav:x.c.st===F.st))&&(!F.reg||x.c.reg===F.reg)&&(!s||(x.c.n||'').toLowerCase().includes(s)));
+  const draw=()=>{box.innerHTML='';const s=nvQ(F.q);const L=allCards().filter(x=>(!F.b||x.b.id===F.b)&&(!F.st||(F.st==='fav'?x.c.fav:x.c.st===F.st))&&(!F.reg||x.c.reg===F.reg)&&(!s||nvNorm(x.c).includes(s)));
     let val=0;L.forEach(x=>{if(x.c.st!=='no-comprada')val+=num(x.c.pc)||0});box.appendChild(el('div','pg',`${L.length} cartas · ${eur(val)}`));
     const g=el('div','grid auto');nvLazyGrid(box,g,L)};
   q.oninput=()=>{F.q=q.value;nvDeb(draw)};bs.onchange=()=>{F.b=bs.value;draw()};draw()}
@@ -1399,7 +1434,7 @@ const _search=search;search=function(v){_search(v);const t=v.querySelector('.too
 {const _all=allCards;allCards=function(){const L=_all();return L.filter(x=>langOk(x.c)).map(x=>(x.c._f=isFav(x),x))}}
 /* el filtro «Favoritas» usa también las del móvil */
 {const _s2=search;search=function(v){const F0=F.st;if(F0==='fav'){F.st='';_s2(v);F.st='fav';
-    const box=v.lastElementChild;const s=F.q.trim().toLowerCase();const L=allCards().filter(x=>isFav(x)&&(!F.b||x.b.id===F.b)&&(!F.reg||x.c.reg===F.reg)&&(!s||(x.c.n||'').toLowerCase().includes(s)));
+    const box=v.lastElementChild;const s=nvQ(F.q);const L=allCards().filter(x=>isFav(x)&&(!F.b||x.b.id===F.b)&&(!F.reg||x.c.reg===F.reg)&&(!s||nvNorm(x.c).includes(s)));
     v.querySelectorAll('.seg')[0].querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent==='Favoritas'));
     box.innerHTML='';box.appendChild(el('div','pg',`${L.length} favoritas`));const g=el('div','grid auto');L.forEach(x=>g.appendChild(slotEl(x,L)));box.appendChild(g)}else _s2(v)}}
 /* ---- color de la carta ---- */
@@ -2378,7 +2413,7 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
-const PI_APPV='9abddafc93';
+const PI_APPV='19dbf2fdfb';
 function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
   const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
 function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
@@ -2778,8 +2813,8 @@ NV_MI.unshift([/número de hoja/i,'<path d="M6 4h12v16H6z"/><path d="M9 16h6"/><
   const q=[...L.querySelectorAll('.row')].find(x=>/calidad/i.test(x.textContent));if(q)q.after(r);else L.appendChild(r)}}
 
 /* ===================== v247 · actualizar la app del móvil sin el ordenador (paquete .pimob) ===================== */
-const PI_MV=+'1797870304'||0;
-const UP_OK=/^(index\.html|scan\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|dorso\.webp|logo\.mp4|logo-poster\.webp)$/;
+const PI_MV=+'1797871489'||0;
+const UP_OK=/^(index\.html|scan\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|dorso\.webp|logo\.mp4|logo-poster\.webp|PokeIndex\.apk)$/;
 async function upGH(){const t=JSON.parse(new TextDecoder().decode(await dec(await getBin('t.bin'))));if(!t||!t.token)throw new Error('Falta el permiso de GitHub: publica una vez desde el ordenador');return t}
 async function upApi(G,path,opt){const r=await fetch('https://api.github.com/repos/'+G.login+'/'+G.repo+path,{...(opt||{}),headers:{Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
   if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(j.message||('GitHub '+r.status));e.status=r.status;throw e}return r.status===204?null:r.json()}
@@ -2792,7 +2827,7 @@ async function upInstall(pkg){
   let meta={};try{const m=await upApi(G,'/contents/data/meta.json?ref='+encodeURIComponent(G.branch));meta=JSON.parse(decodeURIComponent(escape(atob(m.content.replace(/\s/g,'')))))}catch(e){if(e.status!==404)throw e}
   if((meta.mv||0)>=pkg.mv&&meta.av===pkg.av)return 'same';
   if((meta.mv||0)>pkg.mv)throw new Error('Ya hay publicada una versión del móvil más nueva que este archivo');
-  meta.av=pkg.av;meta.mv=pkg.mv;
+  meta.av=pkg.av;meta.mv=pkg.mv;if(pkg.apk)meta.apk=pkg.apk;
   const tree=[];for(const p of paths){const bl=await upApi(G,'/git/blobs',{method:'POST',body:JSON.stringify({content:pkg.files[p],encoding:'base64'})});tree.push({path:p,mode:'100644',type:'blob',sha:bl.sha})}
   const mb=await upApi(G,'/git/blobs',{method:'POST',body:JSON.stringify({content:upB64(JSON.stringify(meta)),encoding:'base64'})});tree.push({path:'data/meta.json',mode:'100644',type:'blob',sha:mb.sha});
   for(let n=0;;n++){const ref=await upApi(G,'/git/ref/heads/'+G.branch),base=ref.object.sha,bc=await upApi(G,'/git/commits/'+base);
@@ -2816,6 +2851,113 @@ function upPick(){const inp=el('input');inp.type='file';inp.accept='.pimob,appli
   const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Instalar actualización desde un archivo'),el('small',null,'El archivo «PokeIndex-movil-….pimob» que te paso. No hace falta el ordenador y no toca tus datos'));r.appendChild(tx);r.onclick=()=>upPick();
   const first=L.querySelector('.row');if(first&&first.nextSibling)L.insertBefore(r,first.nextSibling);else L.appendChild(r);
   if(PI_MV){const d=new Date(PI_MV*1000);v.appendChild(el('div','foot','App móvil · versión del '+d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})))}}}
+
+/* ===================== v253 · ronda 5 de mejoras del móvil ===================== */
+/* ---- 4 · buscador con los textos preparados una vez (y sin importar las tildes) ---- */
+function nvQ(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+function nvNorm(c){const M=nvNorm.m||(nvNorm.m=new WeakMap());let t=M.get(c);if(t===undefined){t=nvQ(c.n);M.set(c,t)}return t}
+
+/* ---- 2 · escáner preparado: su pantalla y su lector de texto se dejan descargados en reposo ---- */
+function nvScanWarm(){if(nvScanWarm.done)return;nvScanWarm.done=1;const go=()=>{try{fetch('scan.html?in=1').catch(()=>{});
+    const l=document.createElement('link');l.rel='prefetch';l.as='script';l.crossOrigin='anonymous';l.href='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';document.head.appendChild(l)}catch(e){}};
+  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:9000});else setTimeout(go,5000)}
+
+/* ---- 5 · botón atrás de Android: cierra lo último que abriste; en el inicio, «pulsa otra vez para salir» ---- */
+let NV_EXIT=0;
+window.piAppBack=function(){try{
+    const qr=document.querySelector('.nv-qr');if(qr){const b=qr.querySelector('button');if(b)b.click();else qr.remove();return 1}
+    const md=document.querySelector('.nv-modal');if(md){md.remove();return 1}
+    const p3=document.querySelector('.p3-ov');if(p3){const x=p3.querySelector('.p3-x');if(x){x.click();return 1}}
+    const mm=document.querySelector('.nv-mm');if(mm){mm.remove();return 1}
+    const ov=document.querySelector('.ins-ov');if(ov){ov.remove();return 1}
+    const sh=document.getElementById('sheet');if(sh){const x=sh.querySelector('.x,.close,[aria-label="Cerrar"],button.zx');if(x){x.click();return 1}sh.remove();return 1}
+    const ix=document.querySelector('.nv-ix.open');if(ix){ix.classList.remove('open');return 1}
+    if(ALB){albumClose(true);return 1}
+    const kp=document.querySelector('.lp-kp:not(.hide)');if(kp){kp.classList.add('hide');return 1}
+    if(stack.length){const b=document.getElementById('back');if(b&&!b.classList.contains('hide')){b.click();return 1}stack.pop();render();return 1}
+    if(tab!=='home'){const n=document.querySelector('nav button[data-t="home"]');if(n){n.click();return 1}}
+    if(scrollY>40){scrollTo({top:0,behavior:'smooth'});return 1}
+    if(Date.now()-NV_EXIT<2200){NV_EXIT=0;return 2}
+    NV_EXIT=Date.now();mtoast('Pulsa otra vez atrás para salir',2000,'info');return 1
+  }catch(e){}return 0};
+
+/* ---- 8 · sugerencias de Pokémon al buscar ---- */
+const nvSprite=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+function nvSug(v){const t=v.querySelector('.tools');const q=t&&t.querySelector('input[type=search]');if(!q||v.querySelector('.nv-sug'))return;
+  const box=el('div','nv-sug');t.after(box);
+  const draw=async()=>{const s=nvQ(q.value).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');box.innerHTML='';if(s.length<2)return;
+    let ix=null;try{ix=await nvPkIdx()}catch(e){return}if(nvQ(q.value).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')!==s)return;
+    const hits=[];for(const [id,list] of ix.m){const r=ix.memo&&list[0]?ix.memo.get(list[0].c.n):null;if(!r)continue;const i=r.n.indexOf(s);if(i<0||(i>0&&r.n[i-1]!=='-'))continue;hits.push({r,id,n:list.length,st:i===0})}
+    hits.sort((a,b)=>(b.st-a.st)||(b.n-a.n));hits.slice(0,8).forEach(h=>{const b=el('button','nv-sg');b.type='button';const im=el('img');im.alt='';im.loading='lazy';im.src=nvSprite(h.id);im.onerror=()=>im.remove();
+      b.append(im,el('b',null,pkNice(h.r.n)),el('small',null,h.n+(h.n===1?' carta':' cartas')));b.onclick=()=>{q.value=pkNice(h.r.n);F.q=q.value;q.dispatchEvent(new Event('input'));box.innerHTML=''};box.appendChild(b)})};
+  q.addEventListener('input',()=>{clearTimeout(box._t);box._t=setTimeout(draw,160)});if(q.value)draw()}
+{const _s=search;search=function(v){_s(v);try{nvSug(v)}catch(e){}}}
+
+/* ---- 9 · abrir un .pimob tocándolo (WhatsApp, Gmail, Archivos) — app de Android 1.8 ---- */
+async function nvInstallPkg(pkg){mtoast('Instalando la actualización…',4000,'info');
+  try{const r=await upInstall(pkg);if(r==='same'){mtoast('Ya tienes esta versión publicada',3000,'info');if(pkg.av!==PI_APPV)updGo(pkg.av);return}
+    mtoast('Actualización subida: se instalará sola en 1–2 minutos',5000,'ok');upWait(pkg.av)}
+  catch(e){mtoast('No se pudo instalar: '+(e.message||e),7000,'err')}}
+function nvModal(title,text,okTxt,onOk){document.querySelector('.nv-modal')?.remove();const o=el('div','nv-modal');const c=el('div','nv-mdc');
+  c.append(el('b',null,title),el('p',null,text));const r=el('div','nv-mdb');const no=el('button','nv-mno','Cancelar'),ok=el('button','nv-mok',okTxt);no.type=ok.type='button';
+  no.onclick=()=>o.remove();ok.onclick=()=>{o.remove();onOk()};r.append(no,ok);c.appendChild(r);o.appendChild(c);o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o)}
+function nvPendingCheck(){const A=window.PokeIndexApp;if(!A||typeof A.takeFile!=='function'||!KEY||!D)return;let s=null;try{s=A.takeFile()}catch(e){}if(!s)return;
+  let pkg=null;try{pkg=JSON.parse(s)}catch(e){}
+  if(!pkg||pkg.pokeindexMovil!==1){mtoast('Ese archivo no es una actualización de PokeIndex móvil',5000,'err');return}
+  const d=pkg.mv?new Date(pkg.mv*1000):null;
+  nvModal('¿Instalar esta actualización?',`PokeIndex móvil ${pkg.name||''}${d?' · del '+d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}):''}. No toca tus datos.`,'Instalar',()=>nvInstallPkg(pkg))}
+window.piPendingFile=()=>{try{nvPendingCheck()}catch(e){}};
+{const _sh=show;show=function(){_sh.apply(this,arguments);setTimeout(()=>{try{nvPendingCheck()}catch(e){}},900);try{nvScanWarm()}catch(e){}}}
+
+/* ---- 10 · la app avisa si hay una APK nueva ---- */
+const nvVer=v=>String(v||'0').split('.').map(n=>+n||0);
+function nvApkNew(){try{const A=window.PokeIndexApp;if(!A||!A.version||!META||!META.apk)return null;const a=nvVer(META.apk),b=nvVer(A.version());
+    for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)?META.apk:null}}catch(e){}return null}
+function nvApkGet(){const u=new URL('PokeIndex.apk?v='+encodeURIComponent(META.apk),location.href).href;try{PokeIndexApp.openTab(u)}catch(e){location.href=u}
+  mtoast('Descargando la app nueva: ábrela al terminar para instalarla',6000,'info')}
+function nvApkNote(){const n=nvApkNew();if(!n)return;const k='pi-apk-aviso:'+n;if(LS.get(k,0))return;LS.set(k,1);
+  setTimeout(()=>mtoast(`Hay una app de Android nueva (${n}): Más → «Instalar la app nueva»`,6000,'info'),2500)}
+{const _sh=show;show=function(){_sh.apply(this,arguments);nvApkNote()}}
+
+/* ---- 7 · Más ordenado por secciones (y la fila de la app nueva) ---- */
+NV_MI.unshift([/app nueva/i,'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/><path d="M11 18.5h2"/>']);
+const NV_SEC=[['Datos',/actualiza|sin conexión|fotos guardadas|datos nuevos/i],['Apariencia',/pantalla completa|calidad|número de hoja|vertical|horizontal/i],['Seguridad',/contraseña|huella|qr/i],['Para jugar',/quién es ese|pokémon\?/i],['App',/instalar|app nueva|versión/i]];
+{const _m=more;more=function(v){_m(v);try{const L=v.querySelector('.list');if(!L||v.querySelector('.nv-msec'))return;
+    const nw=nvApkNew();if(nw){const r=el('button','row nv-apk');const tx=el('div','tx');tx.append(el('b',null,`Instalar la app nueva (${nw})`),el('small',null,`Tienes la ${PokeIndexApp.version()}. Se descarga y Android te pregunta si quieres instalarla`));r.appendChild(tx);r.onclick=nvApkGet;L.prepend(r)}
+    const rows=[...L.querySelectorAll(':scope>.row')];const G=NV_SEC.map(s=>[s[0],[]]);const rest=[];
+    rows.forEach(r=>{const t=(r.querySelector('b')||r).textContent;let k=-1;for(const j of [4,2,3,1,0])if(NV_SEC[j][1].test(t)){k=j;break}if(r.classList.contains('nv-apk'))k=4;(k>=0?G[k][1]:rest).push(r)});
+    if(rest.length)G.push(['Otros',rest]);const frag=document.createDocumentFragment();
+    G.forEach(([t,rs])=>{if(!rs.length)return;frag.appendChild(el('div','nv-msec',t));const l=el('div','list');rs.forEach(r=>l.appendChild(r));frag.appendChild(l)});
+    L.replaceWith(frag)}catch(e){console.error(e)}}}
+
+/* ---- 11 · barra con indicador que se desliza ---- */
+function nvNavInd(){const n=document.querySelector('nav');if(!n)return;let i=n.querySelector(':scope>.nv-ind');if(!i){i=el('i','nv-ind');n.appendChild(i);n.classList.add('nv-slide')}
+  const b=n.querySelector('button.on[data-t]');if(!b||!b.offsetWidth){i.style.opacity='0';return}
+  const col=getComputedStyle(n).flexDirection==='column';const x=col?2:b.offsetLeft+b.offsetWidth/2-9,y=col?b.offsetTop+b.offsetHeight/2-11:4;
+  i.classList.toggle('v',col);const first=!i._on;i._on=1;if(first||i._col!==col){i.style.transition='none';i._col=col}
+  i.style.transform=`translate(${x}px,${y}px)`;i.style.opacity='1';if(first||i.style.transition==='none')requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.transition=''}));
+  if(n._on&&n._on!==b){const ic=b.querySelector('i');if(ic){ic.classList.remove('nv-pop');void ic.offsetWidth;ic.classList.add('nv-pop')}}n._on=b}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{requestAnimationFrame(nvNavInd)}catch(e){}return x}}
+try{const n=document.querySelector('nav');if(n&&window.ResizeObserver)new ResizeObserver(()=>nvNavInd()).observe(n)}catch(e){}
+
+/* ---- 12 · cabecera que se recoge al bajar (vertical) ---- */
+let NV_HC=false;
+addEventListener('scroll',()=>{const hz=document.documentElement.classList.contains('hz');const y=scrollY;const want=!hz&&(NV_HC?y>16:y>64);
+  if(want!==NV_HC){NV_HC=want;document.body.classList.toggle('nv-hdc',want)}},{passive:true});
+
+/* ---- 13 · «Actualizar» gira y acaba en ✓ (o ✕ si falla) ---- */
+const NV_MK={ok:'<svg class="nv-mk ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  err:'<svg class="nv-mk err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+function nvUpdMark(k){document.querySelectorAll('.hz-up,.hz-ub').forEach(b=>{const s=b.querySelector('svg:not(.nv-mk)');if(!s||b.querySelector('.nv-mk'))return;
+  const t=document.createElement('span');t.innerHTML=NV_MK[k];const m=t.firstChild;s.replaceWith(m);setTimeout(()=>{if(m.isConnected)m.replaceWith(s)},1700)})}
+async function piUpdNow(){if(UPD_NOW)return;UPD_NOW=true;document.querySelectorAll('.hz-up,.hz-ub').forEach(b=>b.classList.add('spin'));mtoast('Buscando actualizaciones…',4000,'info');let res='ok';
+  try{const r=await fetch('data/meta.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=await r.json();
+    if(m.av&&!PI_APPV.startsWith('__')&&m.av!==PI_APPV){updGo(m.av);return}
+    const changed=!META||!META.h||!m.h||Object.keys(m.h).some(k=>m.h[k]!==META.h[k]);
+    if(changed){await bgRefresh();if(!stack.length){const y=scrollY;render();scrollTo(0,y)}mtoast('Actualizado con lo último del ordenador · '+when(m.at||D.at),2600,'ok')}
+    else mtoast('Ya tienes lo último · guardado en el ordenador '+when(m.at||D.at),2600,'ok')}
+  catch(e){res='err';mtoast('Sin conexión: no he podido buscar actualizaciones',3200,'err')}
+  finally{UPD_NOW=false;document.querySelectorAll('.hz-up,.hz-ub').forEach(b=>b.classList.remove('spin'));try{nvUpdMark(res)}catch(e){}}}
 
 /* ---------- arranque ---------- */
 (async()=>{try{META=await getMeta()}catch(e){$('#perr').textContent=e.message;$('#lf').classList.add('hide');return}
