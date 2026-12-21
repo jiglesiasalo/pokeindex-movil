@@ -915,7 +915,7 @@ html.hz .hz-ub{position:static}
 html.hz nav .hz-up{display:flex;margin-top:auto;color:#E9C46A}html.hz nav .hz-up+.hz-nb{margin-top:0}
 html.hz nav .hz-up i svg{width:20px;height:20px}
 .spin svg{animation:piSpinU .9s linear infinite}@keyframes piSpinU{to{transform:rotate(360deg)}}
-html.hz{overflow-x:hidden}html.hz body{overflow-x:hidden}
+html.hz main{overflow-x:clip}/* sin overflow en html/body: rompía el desplazamiento con el dedo */
 /* v243 · móviles en horizontal (pantallas bajas, p. ej. 780×360): todo más compacto para que quepa */
 @media (orientation:landscape) and (max-height:430px){
   html.hz{--rail:58px}
@@ -2197,7 +2197,7 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
-const PI_APPV='c1edccb144';
+const PI_APPV='01442d5206';
 function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
   const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
 function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
