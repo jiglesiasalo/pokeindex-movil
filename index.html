@@ -808,7 +808,7 @@ button.lp-c:active{transform:scale(.99)}
 .hz-lw{position:relative;flex:0 0 auto}
 .hz-btn{position:absolute;top:-2px;right:-14px;z-index:5;display:flex;align-items:center;justify-content:center;gap:5px;height:30px;min-width:30px;padding:0 8px;border-radius:999px;border:1px solid rgba(233,196,106,.45);background:rgba(20,19,16,.92);color:#FFE27A;font:800 10.5px 'Plus Jakarta Sans','Manrope',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hz-btn svg{width:16px;height:16px;flex:0 0 auto}
-.hz-btn span{display:none}
+.hz-btn span{display:inline}
 .hz-btn:active{transform:scale(.95)}
 /* aviso de girar */
 .hz-rot{display:none}
@@ -905,6 +905,53 @@ html.hz .ins-ban{margin:0}
 .ins-box>b{font:800 18px 'Outfit','Manrope',sans-serif}.ins-box p{color:#b8ad95;font-size:13px;line-height:1.45;margin:8px 0}
 .ins-box ol{margin:8px 0 14px;padding-left:20px;font-size:13.5px;line-height:1.5}.ins-box li{margin:4px 0}
 .ins-ok{width:100%;height:42px;border-radius:12px;border:0;background:#FFCB05;color:#141214;font:800 14px 'Plus Jakarta Sans','Manrope',sans-serif}
+/* v241 · aviso de versión nueva */
+.upd-ban{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:500;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:999px;background:#17171b;border:1px solid rgba(233,196,106,.45);box-shadow:0 12px 30px rgba(0,0,0,.55);color:#f1ece2;font:700 12.5px 'Plus Jakarta Sans','Manrope',sans-serif;white-space:nowrap}
+.upd-ban button{height:32px;padding:0 14px;border-radius:999px;border:0;background:#FFCB05;color:#141214;font:800 12.5px 'Plus Jakarta Sans','Manrope',sans-serif}
+
+/* v243 · botón Actualizar */
+.hz-ub{right:auto;left:-10px;top:auto;bottom:-4px}
+html.hz .hz-ub{position:static}
+html.hz nav .hz-up{display:flex;margin-top:auto;color:#E9C46A}html.hz nav .hz-up+.hz-nb{margin-top:0}
+html.hz nav .hz-up i svg{width:20px;height:20px}
+.spin svg{animation:piSpinU .9s linear infinite}@keyframes piSpinU{to{transform:rotate(360deg)}}
+html.hz{overflow-x:hidden}html.hz body{overflow-x:hidden}
+/* v243 · móviles en horizontal (pantallas bajas, p. ej. 780×360): todo más compacto para que quepa */
+@media (orientation:landscape) and (max-height:430px){
+  html.hz{--rail:58px}
+  html.hz nav button{height:48px;font-size:9px;gap:1px}html.hz nav button i{font-size:16px}html.hz nav button i svg{width:17px!important;height:17px!important}
+  html.hz main{padding:0 10px 12px}
+  html.hz .hz-home{gap:8px}
+  html.hz .hz-top{gap:10px}
+  html.hz .hz-top .lp-hero .lp-logo video{width:62px}
+  html.hz .hz-btn{height:26px;padding:0 8px;font-size:10px}html.hz .hz-btn svg{width:14px;height:14px}
+  html.hz .hz-top .lp-kick{font-size:9.5px;letter-spacing:.22em}
+  html.hz .hz-top .lp-tt h1{font-size:19px;margin-top:2px}
+  html.hz .hz-top .lp-ksel .lp-kb{height:30px;font-size:11px;padding:0 10px;max-width:190px}
+  html.hz .hz-top .lp-ksel .lp-kb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.hz .hz-kpis{gap:8px}
+  html.hz .hz-kpis>.lp-c{padding:9px 11px;border-radius:14px}
+  html.hz .lp-k,html.hz .lp-k2{font-size:9.5px!important;letter-spacing:.16em!important}
+  html.hz .hz-kpis .lp-big{font-size:21px}html.hz .hz-kpis .lp-mid{font-size:17px}
+  html.hz .hz-kpis .lp-d,html.hz .hz-kpis .lp-go{font-size:10.5px}
+  html.hz .hz-kpis .lp-col>.lp-spw{height:40px}
+  html.hz .hz-kpis .lp-ring{transform:scale(.6);margin:-14px -18px}
+  html.hz .hz-main{gap:8px}html.hz .hz-l,html.hz .hz-r{gap:8px}
+  html.hz .hz-l>.lp-c,html.hz .hz-r>.lp-c{padding:10px 12px;border-radius:14px}
+  html.hz .hz-l .lp-shelf{gap:8px 10px;margin-top:8px}
+  html.hz .hz-l .lp-bcap{margin-top:10px}
+  html.hz .hz-l .lp-rg{gap:5px}html.hz .hz-l .lp-ri{padding:5px 2px}
+  html.hz .lp-ri b{font-size:17px}html.hz .lp-ri i{font-size:9.5px}html.hz .lp-ri small{font-size:9px}
+  html.hz .nv-li{padding:7px 3px 6px;gap:3px}html.hz .nv-li b{font-size:18px}html.hz .lg-fl{width:26px;height:17px}html.hz .nv-li small{font-size:10px}
+  html.hz .hz-r .lp-jtop .lp-jph{width:64px}html.hz .hz-r .lp-jtop .lp-jtx b{font-size:14px}html.hz .hz-r .lp-jtop .lp-jtx strong{font-size:18px}
+  html.hz .lp-jr{padding:4px 6px}html.hz .lp-pr{padding:8px 10px}
+  html.hz .ins-ban{padding:6px 8px}
+  html.hz .alb-top{padding-top:4px;padding-bottom:4px}html.hz .alb-ttl b{font-size:13px}html.hz .hz-sc b{font-size:11.5px}html.hz .hz-sc{padding:3px 8px}
+}
+/* v244 · botones junto al logo con su nombre (también en vertical, bajo el logo) */
+html:not(.hz) .hz-lw{display:flex;flex-direction:column;align-items:center;gap:5px}
+html:not(.hz) .hz-lw .hz-btn{position:static;height:26px;padding:0 9px;font-size:10px;min-width:96px}
+html:not(.hz) .hz-lw .hz-btn svg{width:14px;height:14px}
 </style></head>
 <body>
 <div id="lock">
@@ -2056,15 +2103,17 @@ function nvFicha(P,y){const c=y.c;const ch=P.querySelector('.bs-head .chips');
 {const _bp=bsPanel;bsPanel=function(o,y){const P=_bp(o,y);try{nvFicha(P,y)}catch(e){console.error(e)}return P}}
 
 /* ===================== v239 · modo horizontal: PokeIndex como en el ordenador ===================== */
-const HZK='pi-movil-hz';let HZ=!!LS.get(HZK,false),HZ_AUTO=null;
-const HZ_IC={rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2.2"/><path d="M17 12.5h.01"/><path d="M8 3.5a8 8 0 0 1 8 0M14.5 2l1.6 1.5-1.6 1.5"/></svg>',
+const HZK='pi-movil-hz';const HZ_APP=!!window.PokeIndexApp;
+/* en la app de Android siempre se abre en horizontal; «Vertical» solo dura hasta que la cierras */
+let HZ=HZ_APP?(()=>{try{return sessionStorage.getItem('pi-hz-app')!=='0'}catch(e){return true}})():!!LS.get(HZK,false),HZ_AUTO=null;/* en la app de Android, en horizontal salvo que elijas vertical */
+const HZ_IC={upd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.2L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.2L20 15"/><path d="M20 19.5V15h-4.5"/></svg>',rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2.2"/><path d="M17 12.5h.01"/><path d="M8 3.5a8 8 0 0 1 8 0M14.5 2l1.6 1.5-1.6 1.5"/></svg>',
   ver:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M12 18h.01"/></svg>'};
 function hzPort(){document.body.classList.toggle('hz-port',HZ&&!isLand())}
-function hzApply(){document.documentElement.classList.toggle('hz',HZ);hzPort();hzRail()}
+function hzApply(){document.documentElement.classList.toggle('hz',HZ);try{window.PokeIndexApp&&PokeIndexApp.setOrientation(HZ?'landscape':'any')}catch(e){}hzPort();hzRail()}
 async function hzLock(on){try{if(on){const de=document.documentElement;if(!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
       if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape').catch(()=>{})}
     else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}}catch(e){}}
-function hzSet(on){HZ=!!on;LS.set(HZK,HZ);try{if(ALB)albumClose()}catch(e){}ALB_NO=HZ?false:ALB_NO;hzApply();hzLock(HZ);stack=[];render();scrollTo(0,0);
+function hzSet(on){HZ=!!on;if(HZ_APP){try{sessionStorage.setItem('pi-hz-app',HZ?'1':'0')}catch(e){}}else LS.set(HZK,HZ);try{if(ALB)albumClose()}catch(e){}ALB_NO=HZ?false:ALB_NO;hzApply();hzLock(HZ);stack=[];render();scrollTo(0,0);
   if(navigator.vibrate)navigator.vibrate(10);mtoast(HZ?'Modo horizontal · gira el móvil':'Modo vertical')}
 function hzBtn(){const b=el('button','hz-btn');b.type='button';b.innerHTML=(HZ?HZ_IC.ver:HZ_IC.rot)+`<span>${HZ?'Vertical':'Horizontal'}</span>`;
   b.title=HZ?'Volver al modo vertical':'Modo horizontal: como en el ordenador';b.setAttribute('aria-label',b.title);b.onclick=e=>{e.stopPropagation();hzSet(!HZ)};return b}
@@ -2073,8 +2122,10 @@ function hzRot(){if(document.getElementById('hzRot'))return;const o=el('div','hz
   const back=el('button','hz-back','Volver al modo vertical');back.type='button';back.onclick=()=>hzSet(false);
   o.append(ph,el('b',null,'Gira el móvil'),el('small',null,'El modo horizontal se ve como PokeIndex en el ordenador.'),back);document.body.appendChild(o)}
 /* barra lateral (las pestañas de abajo pasan a la izquierda) */
-function hzRail(){const nav=document.querySelector('nav');if(!nav)return;let b=nav.querySelector('.hz-nb');
-  if(HZ&&!b){b=el('button','hz-nb');b.type='button';b.innerHTML='<i>'+HZ_IC.ver+'</i>Vertical';b.onclick=()=>hzSet(false);nav.appendChild(b)}else if(!HZ&&b)b.remove()}
+function hzRail(){const nav=document.querySelector('nav');if(!nav)return;let b=nav.querySelector('.hz-nb'),u=nav.querySelector('.hz-up');
+  if(HZ&&!b){u=el('button','hz-up');u.type='button';u.innerHTML='<i>'+HZ_IC.upd+'</i>Actualizar';u.onclick=()=>piUpdNow();nav.appendChild(u);
+    b=el('button','hz-nb');b.type='button';b.innerHTML='<i>'+HZ_IC.ver+'</i>Vertical';b.onclick=()=>hzSet(false);nav.appendChild(b)}
+  else if(!HZ&&b){b.remove();if(u)u.remove()}}
 
 /* ---- inicio: botón junto al logo y, en horizontal, la composición del ordenador ---- */
 function hzHome(v){const q=s=>v.querySelector(':scope>'+s);const hero=q('.lp-hero'),ks=q('.lp-ksel'),col=q('.lp-col'),two=q('.lp-2'),cards=q('.lp-cards'),bind=q('.lp-bind'),rar=q('.lp-rar'),lang=q('.lp-lang'),gems=q('.lp-gems'),pend=q('.lp-pend'),qz=q('.qz-go'),foot=q('.foot');
@@ -2082,7 +2133,7 @@ function hzHome(v){const q=s=>v.querySelector(':scope>'+s);const hero=q('.lp-her
   const kp=el('div','hz-kpis');[col,...(two?[...two.children]:[]),cards].forEach(x=>x&&kp.appendChild(x));if(two)two.remove();
   const L=el('div','hz-l'),R=el('div','hz-r');[bind,rar,pend].forEach(x=>x&&L.appendChild(x));[lang,gems,qz].forEach(x=>x&&R.appendChild(x));
   const m=el('div','hz-main');m.append(L,R);const g=el('div','hz-home');g.append(top,kp,m);v.prepend(g);if(foot)v.appendChild(foot)}
-{const _h=home;home=function(v){_h(v);try{const lg=v.querySelector('.lp-hero .lp-logo');if(lg){const w=el('div','hz-lw');lg.before(w);w.append(lg,hzBtn())}if(HZ)hzHome(v)}catch(e){console.error(e)}}}
+{const _h=home;home=function(v){_h(v);try{const lg=v.querySelector('.lp-hero .lp-logo');if(lg){const w=el('div','hz-lw');lg.before(w);const ub=el('button','hz-btn hz-ub');ub.type='button';ub.innerHTML=HZ_IC.upd+'<span>Actualizar</span>';ub.title='Buscar actualizaciones';ub.setAttribute('aria-label','Buscar actualizaciones');ub.onclick=e=>{e.stopPropagation();piUpdNow()};w.append(lg,hzBtn(),ub)}if(HZ)hzHome(v)}catch(e){console.error(e)}}}
 
 /* ---- abrir un binder en horizontal: directamente la doble página (el álbum), como en el ordenador ---- */
 {const _ob=openBinder;openBinder=function(cv,b){HZ_AUTO=b&&b.id;return _ob.apply(this,arguments)}}
@@ -2109,7 +2160,7 @@ hzRot();hzApply();
 {const _r=render;render=function(){_r();hzRail()}}
 
 /* ===================== v240 · siempre a pantalla completa + instalar PokeIndex como app ===================== */
-const FS_APP=()=>['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
+const FS_APP=()=>!!window.PokeIndexApp||['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
 const fsWant=()=>LS.get('pi-movil-fsall',true)!==false;
 let FS_ARM=false;
 async function fsEnter(){try{const de=document.documentElement;if(!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'})}catch(e){}
@@ -2144,6 +2195,49 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   if(!FS_APP()){const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Instalar PokeIndex como app'),el('small',null,'Icono propio y siempre a pantalla completa'));r.appendChild(tx);r.onclick=()=>piInstall();L.prepend(r)}
   const r2=el('button','row');const t2=el('div','tx');const on=fsWant();t2.append(el('b',null,'Pantalla completa siempre: '+(on?'Sí':'No')),el('small',null,FS_APP()?'Instalada: ya se abre a pantalla completa':'Al volver a PokeIndex, el primer toque la recupera'));r2.appendChild(t2);
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
+
+/* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
+const PI_APPV='c1edccb144';
+function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
+  const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
+function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
+  setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(av)+location.hash),500)}
+let UPD_BUSY=false;
+async function piUpdCheck(){if(UPD_BUSY||document.hidden||!D||!KEY)return;UPD_BUSY=true;try{
+    const r=await fetch('data/meta.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=await r.json();
+    if(m.av&&!PI_APPV.startsWith('__')&&m.av!==PI_APPV){let t=0;try{t=+sessionStorage.getItem('pi-upd:'+m.av)||0}catch(e){}
+      if(Date.now()-t<180000)return;/* ya lo intentó hace poco: GitHub aún lo está publicando */
+      const busy=!!(ALB||document.getElementById('sheet')||document.querySelector('.qz,.p3,.ins-ov')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)));
+      if(busy)updBanner(m.av);else updGo(m.av);return}
+    await bgRefresh()}catch(e){}finally{UPD_BUSY=false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(piUpdCheck,700)});
+setInterval(piUpdCheck,60000);setTimeout(piUpdCheck,5000);
+
+/* ===================== v242 · app de Android (.apk): giro, botón atrás y vuelta a la app ===================== */
+if(window.PokeIndexApp){document.documentElement.classList.add('pi-app');try{LS.set('pi-movil-inst',1)}catch(e){}}
+window.piAppBack=function(){try{
+    const ov=document.querySelector('.ins-ov,.upd-ban');if(ov&&ov.classList.contains('ins-ov')){ov.remove();return 1}
+    const sh=document.getElementById('sheet');if(sh){const x=sh.querySelector('.x,.close,[aria-label="Cerrar"],button.zx');if(x){x.click();return 1}sh.remove();return 1}
+    if(ALB){albumClose(true);return 1}
+    const kp=document.querySelector('.lp-kp:not(.hide)');if(kp){kp.classList.add('hide');return 1}
+    if(stack.length){const b=document.getElementById('back');if(b&&!b.classList.contains('hide')){b.click();return 1}stack.pop();render();return 1}
+    if(tab!=='home'){const n=document.querySelector('nav button[data-t="home"]');if(n){n.click();return 1}}
+  }catch(e){}return 0};
+window.piAppResume=function(){try{hzApply();setTimeout(piUpdCheck,600)}catch(e){}};
+
+/* ===================== v243 · «Actualizar»: trae al momento lo último que hay del ordenador ===================== */
+let UPD_NOW=false;
+async function piUpdNow(){if(UPD_NOW)return;UPD_NOW=true;document.querySelectorAll('.hz-up,.hz-ub').forEach(b=>b.classList.add('spin'));mtoast('Buscando actualizaciones…',4000);
+  try{const r=await fetch('data/meta.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=await r.json();
+    if(m.av&&!PI_APPV.startsWith('__')&&m.av!==PI_APPV){updGo(m.av);return}
+    const changed=!META||!META.h||!m.h||Object.keys(m.h).some(k=>m.h[k]!==META.h[k]);
+    if(changed){await bgRefresh();if(!stack.length){const y=scrollY;render();scrollTo(0,y)}mtoast('Actualizado con lo último del ordenador · '+when(m.at||D.at))}
+    else mtoast('Ya tienes lo último · guardado en el ordenador '+when(m.at||D.at))}
+  catch(e){mtoast('Sin conexión: no he podido buscar actualizaciones')}
+  finally{UPD_NOW=false;document.querySelectorAll('.hz-up,.hz-ub').forEach(b=>b.classList.remove('spin'))}}
+{const _m=more;more=function(v){_m(v);const L=v.querySelector('.list');if(!L)return;
+  [...L.querySelectorAll('.row')].forEach(r=>{const b=r.querySelector('b');if(b&&/^Buscar datos nuevos/.test(b.textContent))r.remove()});
+  const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Buscar actualizaciones'),el('small',null,'Trae al momento la última versión y los últimos datos del ordenador'));r.appendChild(tx);r.onclick=()=>piUpdNow();L.prepend(r)}}
 
 /* ---------- arranque ---------- */
 (async()=>{try{META=await getMeta()}catch(e){$('#perr').textContent=e.message;$('#lf').classList.add('hide');return}
