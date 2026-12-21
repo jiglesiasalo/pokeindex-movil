@@ -248,11 +248,11 @@ $('send').onclick=async()=>{const name=$('name').value.trim();if(!name){toast('E
   try{item.at=Date.now();const enc=await piEnc(new TextEncoder().encode(JSON.stringify(item)));const path='inbox/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.bin';
     const r=await fetch(`https://api.github.com/repos/${GH.login}/${GH.repo}/contents/${path}`,{method:'PUT',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'Carta escaneada',content:b64e(enc),branch:GH.branch})});
     if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||r.status)}
-    const bn=(BINDERS.find(x=>x.id===binderId)||{}).name||'';toast(`✓ «${name}» enviada a ${bn}. Llegará al abrir PokeIndex en el PC.`,'ok');resetAll()}
+    const bn=(BINDERS.find(x=>x.id===binderId)||{}).name||'';toast(`✓ «${name}» enviada a ${bn}. Llegará al abrir PokeIndex en el PC.`,'ok');try{if(window.parent!==window)window.parent.postMessage({t:'pi-scan-sent',binder:binderId,name},location.origin)}catch(e){}resetAll()}
   catch(e){toast('No se pudo enviar: '+(e.message||e),'err')}finally{b.disabled=false;b.textContent='Enviar'}};
 function resetAll(){IMG=null;SEL=null;CANDS=[];['name','buy','imgUrl','code','num'].forEach(id=>$(id).value='');$('prev').style.display='none';$('jaName').textContent='';
   $('photo').hidden=true;$('result').hidden=true;$('sendBar').hidden=true;$('start').hidden=false;window.scrollTo(0,0)}
 
 ping().then(ok=>{if(ok)loadBinders()});
 sets('ja').then(L=>{SETS._jaIds=L.map(s=>s.id.toLowerCase())}).catch(()=>{});species().catch(()=>{});
-</script></body></html>
+</script><script>if(window.parent!==window){var b=document.querySelector(".pi-back");if(b)b.style.display="none";document.documentElement.classList.add("in-app")}</script></body></html>

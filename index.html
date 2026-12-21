@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>PokeIndex · móvil</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0c10;--card:#15161b;--card2:#1c1d23;--line:rgba(255,255,255,.08);--ink:#ece9e2;--mute:#9a958a;--y:#FFCB05;--ok:#4fd27a;--buy:#6fa8ff;--miss:#ff8a7a;--pad:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1013,6 +1013,49 @@ html.hz nav button.on::after{left:2px;top:50%;width:3px;height:22px;margin:-11px
 /* escudos en las listas */
 .lp-tx small.nv-crs{display:flex;align-items:center;gap:5px}.lp-tx small.nv-crs .nv-cr{width:15px;height:15px}.lp-tx small.nv-crs .nv-cr b{font-size:6.5px}
 .list .row>.nv-cr{width:26px;height:26px;flex:0 0 auto}.list .row>.nv-cr b{font-size:9.5px}
+
+/* v250 · ronda 2 del móvil */
+/* sin la tira de abajo del álbum (el índice la sustituye) */
+.alb .alb-bot{display:none!important}
+.alb .alb-prog{display:none}
+.nv-ixb em{font-style:normal;font:800 11px 'Outfit','Manrope',sans-serif;color:#d9d2c3;margin-left:3px;padding-left:7px;border-left:1px solid rgba(233,196,106,.35)}
+/* profit en el álbum */
+.nv-pfl{display:none}
+.alb.nv-pf .slot .pr{display:none}
+.alb.nv-pf .slot .nv-pfl{display:block;position:absolute;right:4px;bottom:4px;z-index:5;font:800 10px 'Outfit','Manrope',sans-serif;padding:2px 5px;border-radius:5px;background:rgba(6,30,14,.85);color:#4fd27a;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.alb.nv-pf .slot .nv-pfl.neg{background:rgba(40,8,6,.85);color:#ff8a7a}
+.nv-pft{flex:0 0 auto;display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(22,23,28,.85);color:#d9d2c3;font:800 11.5px 'Plus Jakarta Sans','Manrope',sans-serif}
+.nv-pft b{font:800 13px 'Outfit',sans-serif;color:#4fd27a}.nv-pft svg{width:15px;height:15px}
+.nv-pft.on{border-color:rgba(79,210,122,.6);background:rgba(20,50,30,.85);color:#c8f2d4}
+.nv-mm{position:absolute;right:14px;top:54px;z-index:45;min-width:230px;padding:8px;border-radius:14px;background:#17171b;border:1px solid rgba(233,196,106,.3);box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:3px}
+.nv-mm>b{font:800 10px 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E9C46A;margin:2px 6px 6px}
+.nv-mm button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:9px;border:0;background:transparent;color:#f1ece2;font:700 13px 'Plus Jakarta Sans','Manrope',sans-serif;text-align:left}
+.nv-mm button:active{background:rgba(233,196,106,.12)}.nv-mm button small{color:#9a917f;font-weight:600}.nv-mm button:disabled{opacity:.45}
+html.hz .alb-top .nv-pft span{display:none}
+/* hitos en las barras */
+.nv-msb{position:relative}
+.nv-ms{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.18);pointer-events:none;z-index:2}
+.nv-ms.on{background:#FFE27A;box-shadow:0 0 5px rgba(255,203,5,.8)}
+/* títulos de región con la letra de los escudos */
+.alb-ttl b,.nv-ixr b,.nv-ixg,.list .row .tx>b,body.in-spread header h2,.lp-tx small.nv-crs{font-family:'Cinzel','Trajan Pro',Georgia,serif!important;letter-spacing:.06em}
+.alb-ttl b{font-weight:700}.nv-ixr b{font-weight:700}
+/* pantallas vacías */
+.nv-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px;text-align:center;color:#9a917f}
+.nv-empty svg{width:56px;height:56px;color:rgba(233,196,106,.45)}
+.nv-empty b{color:#d9d2c3;font:700 14px 'Plus Jakarta Sans','Manrope',sans-serif}
+.nv-empty button{height:36px;padding:0 16px;border-radius:10px;border:1px solid rgba(233,196,106,.45);background:#23211c;color:#FFE27A;font:800 12.5px 'Plus Jakarta Sans','Manrope',sans-serif}
+/* botones que responden al toque */
+:is(.row,.lp-c[role],button.lp-c,.lp-ri,.nv-li,.hz-btn,.nv-ixb,.nv-ixr,.nv-pft,.nv-lb,.bs-btn,nav button,.qz-o,.lp-pr,.lp-jr,.lp-row,.lp-bk,.alb-go,.ins-go,.hz-back,.slot){transition:transform .12s ease,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+:is(.row,button.lp-c,.lp-ri,.nv-li,.nv-ixr,.lp-pr,.lp-jr,.lp-row,.alb-go):active{transform:scale(.975);box-shadow:0 0 0 1px rgba(233,196,106,.45),0 0 18px rgba(233,196,106,.15)}
+:is(.hz-btn,.nv-ixb,.nv-pft,.nv-lb,.bs-btn,.qz-o,.ins-go,.hz-back):active{transform:scale(.94);box-shadow:0 0 0 2px rgba(255,203,5,.35)}
+nav button:active i{transform:scale(.88)}nav button i{transition:transform .12s}
+/* escáner dentro de la app */
+.nv-scan{display:block;width:100%;height:calc(100dvh - 140px);border:0;border-radius:14px;background:#0b0c10}
+html.hz .nv-scan{height:calc(100dvh - 70px)}
+body.nv-scanon main{padding-bottom:70px}
+/* ahorro de batería */
+html.nv-eco #parts{display:none!important}
+html.nv-eco :is(.lp-ri,.lp-rtab,.nv-grr,.chip.nv-rr)>i::before,html.nv-eco .qz-rays{animation:none!important}
 </style></head>
 <body>
 <div id="lock">
@@ -2170,7 +2213,7 @@ let HZ=HZ_APP?(()=>{try{return sessionStorage.getItem('pi-hz-app')!=='0'}catch(e
 const HZ_IC={upd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.2L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.2L20 15"/><path d="M20 19.5V15h-4.5"/></svg>',rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2.2"/><path d="M17 12.5h.01"/><path d="M8 3.5a8 8 0 0 1 8 0M14.5 2l1.6 1.5-1.6 1.5"/></svg>',
   ver:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M12 18h.01"/></svg>'};
 /* en la app, «Más» y «Escanear» se ven en vertical; al volver al resto, otra vez en horizontal */
-const hzTmpV=()=>HZ_APP&&HZ&&tab==='more';
+const hzTmpV=()=>HZ_APP&&HZ&&(tab==='more'||tab==='scan');
 const hzOn=()=>HZ&&!hzTmpV();
 function hzPort(){document.body.classList.toggle('hz-port',hzOn()&&!isLand())}
 let HZ_OR='';
@@ -2264,7 +2307,7 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
-const PI_APPV='5a9ec4f244';
+const PI_APPV='384b20567c';
 function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
   const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
 function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
@@ -2418,8 +2461,101 @@ function nvRarFinish(root){(root||document).querySelectorAll('.lp-ri>i,.lp-rtab>
 {const _r=render;render=function(){_r.apply(this,arguments);try{nvNavIcons();nvCents();nvRarFinish()}catch(e){}}}
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&n.matches&&(n.matches('#sheet,.alb,.bs,.hz-sc,.in')||n.querySelector('.bs,.hz-sc,.nv-grr'))){try{nvCents(n);nvRarFinish(n)}catch(e){}}}}).observe(document.body,{childList:true,subtree:true});
 
+/* ===================== v250 · ronda 2 de mejoras del móvil ===================== */
+/* ---- 1 · datos comprimidos: el texto viene en gzip dentro del cifrado ---- */
+async function nvGunzip(u8){const ds=new DecompressionStream('gzip');const s=new Blob([u8]).stream().pipeThrough(ds);return new Uint8Array(await new Response(s).arrayBuffer())}
+nvGetJSON=async function(name,hash,net){
+  const asTxt=async buf=>{let u=new Uint8Array(await dec(buf));if(u[0]===0x1f&&u[1]===0x8b)u=await nvGunzip(u);const t=new TextDecoder().decode(u);if(hash&&await nvH8(t)!==hash)return null;return t};
+  let t=null;if(!net){const r=await cGet('data/'+name);if(r){try{t=await asTxt(await r.arrayBuffer())}catch(e){}}}
+  if(t===null){const r=await fetch('data/'+name+'?v='+(hash||Date.now()),{cache:'no-store'});if(!r.ok)throw new Error('No se pudo descargar '+name);t=await asTxt(await r.arrayBuffer());if(t===null)throw new Error('Los datos se están publicando ahora; prueba en un minuto')}
+  await nvTick();const o=JSON.parse(t);await nvTick();return o};
+
+/* ---- 2 · álbum ligero: solo se precarga la doble página hacia la que vas, y se cancela si pasas rápido ---- */
+let NV_ALBG=0,NV_ALBLAST=-1;
+albPreload=function(b,sp){const g=++NV_ALBG;const dir=NV_ALBLAST<0?1:(sp>=NV_ALBLAST?1:-1);NV_ALBLAST=sp;const s2=sp+dir;if(s2<0||s2*2>=b.pages.length)return;
+  const L=[];[s2*2,s2*2+1].forEach(p=>{if(p<1||!b.pages[p]||mobOff(b,p))return;b.pages[p].forEach(c=>{if(c&&langOk(c))L.push(c)})});
+  let i=0;const next=()=>{if(g!==NV_ALBG||i>=L.length||!ALB)return;const c=L[i++];albHi(new Image(),c);setTimeout(next,90)};setTimeout(next,250)};
+{const _ac=albumClose;albumClose=function(){NV_ALBG++;NV_ALBLAST=-1;return _ac.apply(this,arguments)}}
+
+/* ---- 3 · ahorro de batería ---- */
+let NV_ECO=false;
+function nvEcoSet(on){if(on===NV_ECO)return;NV_ECO=on;document.documentElement.classList.toggle('nv-eco',on);
+  if(on){try{if(PT.raf){cancelAnimationFrame(PT.raf);PT.raf=0}if(PT.cv)PT.cv.style.display='none'}catch(e){}document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});mtoast('Batería baja: efectos en modo suave')}
+  else{try{if(PT.cv)PT.cv.style.display='';partsRun(PT.kind||'motas',getComputedStyle(document.documentElement).getPropertyValue('--reg0').trim()||'#ffcb05')}catch(e){}document.querySelectorAll('video').forEach(v=>{try{v.play().catch(()=>{})}catch(e){}})}}
+{const _pr=partsRun;partsRun=function(kind,col){if(NV_ECO){try{PT.kind=kind;document.documentElement.style.setProperty('--reg0',col||'#ffcb05')}catch(e){}return}return _pr.apply(this,arguments)}}
+(async()=>{try{const sd=navigator.connection&&navigator.connection.saveData;if(!navigator.getBattery){if(sd)nvEcoSet(true);return}const b=await navigator.getBattery();
+    const chk=()=>nvEcoSet(!!sd||(!b.charging&&b.level<.2));chk();b.addEventListener('levelchange',chk);b.addEventListener('chargingchange',chk)}catch(e){}})();
+new MutationObserver(()=>{if(NV_ECO)document.querySelectorAll('video:not([data-nveco])').forEach(v=>{v.dataset.nveco=1;try{v.pause();v.autoplay=false}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+
+/* ---- 4 · ficha al instante: precarga de las fotos grandes vecinas ---- */
+{const _sh=sheet;sheet=function(x,list,fromRect){_sh.apply(this,arguments);const o=document.getElementById('sheet');if(!o||o._nvpre)return;o._nvpre=1;const L=list&&list.length?list:[x];
+  const pre=()=>{const zc=o.querySelector('.zc');const m=zc&&/^(\d+) \//.exec(zc.textContent||'');const k=m?(+m[1]-1):Math.max(0,L.findIndex(y=>y.b===x.b&&y.p===x.p&&y.i===x.i));
+    [k+1,k-1,k+2].forEach(j=>{const y=L[j];if(y&&y.c)try{albHi(new Image(),y.c)}catch(e){}})};
+  setTimeout(pre,300);new MutationObserver(()=>setTimeout(pre,200)).observe(o,{childList:true})}}
+
+/* ---- 5 · escáner dentro de la app ---- */
+function scanView(v){setHead('Escanear','Envía una carta al ordenador');document.body.classList.add('nv-scanon');
+  const f=el('iframe','nv-scan');f.src='scan.html?in=1';f.setAttribute('allow','camera *; microphone *');f.title='Escáner';v.appendChild(f)}
+{const _r=render;render=function(){document.body.classList.remove('nv-scanon');if(tab==='scan'&&!stack.length){const v=$('#view');v.innerHTML='';scanView(v);try{hzApply()}catch(e){}try{nvNavIcons()}catch(e){}return}return _r.apply(this,arguments)}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('nav button[data-t="scan"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  tab='scan';stack=[];document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render();scrollTo(0,0)},true);
+addEventListener('message',e=>{const m=e.data||{};if(e.origin!==location.origin||m.t!=='pi-scan-sent')return;const b=D&&D.binders.find(x=>x.id===m.binder);
+  const t=el('div','upd-ban');t.append(el('span',null,`«${m.name||'Carta'}» enviada${b?' a '+b.name:''} · llegará al abrir PokeIndex en el ordenador`));
+  if(b){const go2=el('button',null,'Ver el binder');go2.type='button';go2.onclick=()=>{t.remove();tab='home';stack=[];document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==='home'));render();go(x=>binder(x,b))};t.appendChild(go2)}
+  document.body.appendChild(t);setTimeout(()=>t.remove(),9000)});
+
+/* ---- 8 · lo que te falta, para compartir ---- */
+function nvMissText(b,sps,label){const L=[];let tot=0;sps.forEach(sp=>[sp*2,sp*2+1].forEach(p=>{if(p<1||!b.pages[p]||mobOff(b,p))return;b.pages[p].forEach(c=>{if(c&&c.st==='no-comprada'){L.push(c);tot+=num(c.pc)||0}})}));
+  if(!L.length)return null;return `Me faltan · ${label} (${b.name})\n`+L.map(c=>`• ${c.n}${num(c.pc)!==null?' · '+eur(c.pc):''}`).join('\n')+`\n\n${L.length} ${L.length===1?'carta':'cartas'} · ${eur(tot)}`}
+async function nvShare(txt){try{if(window.PokeIndexApp&&PokeIndexApp.share){PokeIndexApp.share(txt);return}}catch(e){}
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);mtoast('Lista copiada: pégala donde quieras');return}catch(e){}
+  const ta=el('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');mtoast('Lista copiada')}catch(e){}ta.remove()}
+function nvMissMenu(st,anchor){document.querySelector('.nv-mm')?.remove();const b=st.b,sp=st.sp;const t=String(b.titles[sp]||'').trim();
+  const regSps=[];for(let i=1;i*2<b.pages.length;i++)if(String(b.titles[i]||'').trim().toUpperCase()===t.toUpperCase())regSps.push(i);
+  const all=[];for(let i=1;i*2<b.pages.length;i++)all.push(i);
+  const opts=[['Esta doble página',[sp],`${t||'Hojas '+(sp*2+1)+'–'+(sp*2+2)} (hojas ${sp*2+1}–${sp*2+2})`],[`Toda la región ${t}`,regSps,t],['Todo el binder',all,'todo el binder']];
+  const m=el('div','nv-mm');m.appendChild(el('b',null,'Compartir lo que me falta'));
+  opts.forEach(([lbl,sps,label])=>{if(!sps.length)return;const txt=nvMissText(b,sps,label);const r=el('button',null,lbl);r.type='button';if(!txt){r.disabled=true;r.appendChild(el('small',null,'no te falta ninguna'))}
+    else r.appendChild(el('small',null,txt.split('\n').filter(l=>l.startsWith('•')).length+' cartas'));r.onclick=e=>{e.stopPropagation();m.remove();if(txt)nvShare(txt)};m.appendChild(r)});
+  st.o.appendChild(m);const close=e=>{if(!m.contains(e.target)){m.remove();removeEventListener('pointerdown',close,true)}};setTimeout(()=>addEventListener('pointerdown',close,true),0)}
+
+/* ---- 9 · profit en cada carta del álbum ---- */
+let NV_PF=!!LS.get('pi-movil-albpf',false);
+{const _se=slotEl;slotEl=function(x,ctx){const s=_se(x,ctx);try{const c=x.c;if(c&&num(c.pc)!==null&&num(c.pp)!==null&&c.st!=='no-comprada'){const d=num(c.pc)-num(c.pp);
+      s.appendChild(el('span','nv-pfl'+(d<0?' neg':''),(d>=0?'+':'−')+eur(Math.abs(d)).replace(/,00\s*€/,' €')))}}catch(e){}return s}}
+function nvAlbTools(st){const top=st.o.querySelector('.alb-top');if(!top||top.querySelector('.nv-pft'))return;st.o.classList.toggle('nv-pf',NV_PF);
+  const pf=el('button','nv-pft'+(NV_PF?' on':''));pf.type='button';pf.innerHTML='<b>€</b><span>Profit</span>';pf.title='Ver el profit de cada carta en lugar del precio';
+  pf.onclick=e=>{e.stopPropagation();NV_PF=!NV_PF;LS.set('pi-movil-albpf',NV_PF);st.o.classList.toggle('nv-pf',NV_PF);pf.classList.toggle('on',NV_PF)};
+  const sh=el('button','nv-pft nv-shm');sh.type='button';sh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Me falta</span>';sh.title='Compartir lo que me falta';
+  sh.onclick=e=>{e.stopPropagation();nvMissMenu(st,sh)};
+  const fs=top.querySelector('.alb-fs');if(fs){fs.before(pf,sh)}else top.append(pf,sh)}
+/* la tira de abajo ya no hace falta: el índice hace su función; el número de doble página va en el botón «Índice» */
+function nvAlbNum(st){const bt=st.o.querySelector('.nv-ixb');const num=st.o.querySelector('.alb-num');if(!bt||!num)return;let s=bt.querySelector('em');if(!s){s=el('em');bt.appendChild(s)}
+  const up=()=>{s.textContent=num.textContent.replace(/\s/g,'')};up();new MutationObserver(up).observe(num,{childList:true,characterData:true,subtree:true})}
+{const _ao=albumOpen;albumOpen=function(b,sp,user){_ao.apply(this,arguments);try{if(ALB&&ALB.b===b){nvAlbTools(ALB);nvAlbNum(ALB)}}catch(e){console.error(e)}}}
+
+/* ---- 11 · hitos 25/50/75 % en las barras ---- */
+function nvMilestones(root){(root||document).querySelectorAll('.lp-bar,.list .bar,.nv-ixr .pb').forEach(bar=>{const f=bar.querySelector(':scope>i');if(!f)return;
+    let pct=parseFloat(f.style.width)||0;if(bar.matches('.list .bar')){pct=[...bar.querySelectorAll(':scope>i')].reduce((t,x)=>t+(parseFloat(x.style.width)||0),0)}
+    if(bar.dataset.nvm===String(Math.round(pct)))return;bar.dataset.nvm=Math.round(pct);bar.querySelectorAll('.nv-ms').forEach(x=>x.remove());bar.classList.add('nv-msb');
+    [25,50,75].forEach(m=>{const k=el('b','nv-ms'+(pct>=m?' on':''));k.style.left=m+'%';bar.appendChild(k)})})}
+
+/* ---- 13 · pantallas vacías con estilo ---- */
+function nvEmpty(msg,act,fn){const d=el('div','nv-empty');d.innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="32" cy="32" r="22"/><path d="M10 32h15M39 32h15"/><circle cx="32" cy="32" r="7"/></svg>';d.appendChild(el('b',null,msg));
+  if(act){const b=el('button',null,act);b.type='button';b.onclick=fn;d.appendChild(b)}return d}
+{const _lg=nvLazyGrid;nvLazyGrid=function(box,g,L){if(!L.length){const filt=F.q||F.st||F.reg||F.b;box.appendChild(nvEmpty(filt?'Ninguna carta con estos filtros':'Aún no hay cartas',filt?'Quitar filtros':null,()=>{F.q='';F.st='';F.reg='';F.b='';render()}));return}return _lg(box,g,L)}}
+{const _lr=lpRows;lpRows=function(A,opt){const box=_lr(A,opt);if(!A.length){const f=box.querySelector('.foot');const e=nvEmpty((f&&f.textContent)||'No hay cartas.',null,null);if(f)f.replaceWith(e);else box.appendChild(e)}return box}}
+
+/* ---- 14 · respuesta al tocar (vibración suave en lo importante) ---- */
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('nav button,.hz-btn,.hz-up,.hz-nb,.nv-ixb,.nv-pft,.qz-o,.alb-go');if(t&&navigator.vibrate)try{navigator.vibrate(6)}catch(err){}},{passive:true});
+
+/* aplicar tras cada pintado */
+{const _r=render;render=function(){_r.apply(this,arguments);try{nvMilestones()}catch(e){}}}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&n.querySelector&&(n.matches('.nv-ix,.nv-ixr')||n.querySelector('.nv-ixr,.lp-bar,.bar'))){try{nvMilestones(n)}catch(e){}}}}).observe(document.body,{childList:true,subtree:true});
+
 /* ===================== v247 · actualizar la app del móvil sin el ordenador (paquete .pimob) ===================== */
-const PI_MV=+'1797866210'||0;
+const PI_MV=+'1797867970'||0;
 const UP_OK=/^(index\.html|scan\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|dorso\.webp|logo\.mp4|logo-poster\.webp)$/;
 async function upGH(){const t=JSON.parse(new TextDecoder().decode(await dec(await getBin('t.bin'))));if(!t||!t.token)throw new Error('Falta el permiso de GitHub: publica una vez desde el ordenador');return t}
 async function upApi(G,path,opt){const r=await fetch('https://api.github.com/repos/'+G.login+'/'+G.repo+path,{...(opt||{}),headers:{Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
