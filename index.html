@@ -2197,7 +2197,7 @@ function insBanner(){if(FS_APP()||LS.get('pi-movil-inst',0)||LS.get('pi-movil-in
   r2.onclick=()=>{LS.set('pi-movil-fsall',!on);if(!on)fsEnter();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};L.appendChild(r2)}}
 
 /* ===================== v241 · actualización automática: la versión nueva llega sola ===================== */
-const PI_APPV='01442d5206';
+const PI_APPV='9d209b3e5c';
 function updBanner(av){if(document.querySelector('.upd-ban'))return;const b=el('div','upd-ban');b.append(el('span',null,'Hay una versión nueva de PokeIndex'));
   const go=el('button',null,'Actualizar');go.type='button';go.onclick=()=>updGo(av);b.appendChild(go);document.body.appendChild(b)}
 function updGo(av){try{sessionStorage.setItem('pi-upd:'+av,String(Date.now()))}catch(e){}mtoast('Actualizando PokeIndex…');
@@ -2238,6 +2238,46 @@ async function piUpdNow(){if(UPD_NOW)return;UPD_NOW=true;document.querySelectorA
 {const _m=more;more=function(v){_m(v);const L=v.querySelector('.list');if(!L)return;
   [...L.querySelectorAll('.row')].forEach(r=>{const b=r.querySelector('b');if(b&&/^Buscar datos nuevos/.test(b.textContent))r.remove()});
   const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Buscar actualizaciones'),el('small',null,'Trae al momento la última versión y los últimos datos del ordenador'));r.appendChild(tx);r.onclick=()=>piUpdNow();L.prepend(r)}}
+
+/* ===================== v247 · actualizar la app del móvil sin el ordenador (paquete .pimob) ===================== */
+const PI_MV=+'1797863579'||0;
+const UP_OK=/^(index\.html|scan\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|dorso\.webp|logo\.mp4|logo-poster\.webp)$/;
+async function upGH(){const t=JSON.parse(new TextDecoder().decode(await dec(await getBin('t.bin'))));if(!t||!t.token)throw new Error('Falta el permiso de GitHub: publica una vez desde el ordenador');return t}
+async function upApi(G,path,opt){const r=await fetch('https://api.github.com/repos/'+G.login+'/'+G.repo+path,{...(opt||{}),headers:{Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+  if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(j.message||('GitHub '+r.status));e.status=r.status;throw e}return r.status===204?null:r.json()}
+const upB64=s=>btoa(unescape(encodeURIComponent(s)));
+async function upInstall(pkg){
+  if(!pkg||pkg.pokeindexMovil!==1||!pkg.files||!pkg.av||!pkg.mv)throw new Error('Este archivo no es una actualización de PokeIndex móvil');
+  const paths=Object.keys(pkg.files);if(!paths.includes('index.html')||paths.some(p=>!UP_OK.test(p)))throw new Error('El paquete no es válido');
+  const G=await upGH();
+  /* datos publicados ahora (directamente de GitHub, sin caché) */
+  let meta={};try{const m=await upApi(G,'/contents/data/meta.json?ref='+encodeURIComponent(G.branch));meta=JSON.parse(decodeURIComponent(escape(atob(m.content.replace(/\s/g,'')))))}catch(e){if(e.status!==404)throw e}
+  if((meta.mv||0)>=pkg.mv&&meta.av===pkg.av)return 'same';
+  if((meta.mv||0)>pkg.mv)throw new Error('Ya hay publicada una versión del móvil más nueva que este archivo');
+  meta.av=pkg.av;meta.mv=pkg.mv;
+  const tree=[];for(const p of paths){const bl=await upApi(G,'/git/blobs',{method:'POST',body:JSON.stringify({content:pkg.files[p],encoding:'base64'})});tree.push({path:p,mode:'100644',type:'blob',sha:bl.sha})}
+  const mb=await upApi(G,'/git/blobs',{method:'POST',body:JSON.stringify({content:upB64(JSON.stringify(meta)),encoding:'base64'})});tree.push({path:'data/meta.json',mode:'100644',type:'blob',sha:mb.sha});
+  for(let n=0;;n++){const ref=await upApi(G,'/git/ref/heads/'+G.branch),base=ref.object.sha,bc=await upApi(G,'/git/commits/'+base);
+    const t=await upApi(G,'/git/trees',{method:'POST',body:JSON.stringify({base_tree:bc.tree.sha,tree})});
+    const cm=await upApi(G,'/git/commits',{method:'POST',body:JSON.stringify({message:'App móvil '+(pkg.name||pkg.av)+' (desde el móvil)',tree:t.sha,parents:[base]})});
+    try{await upApi(G,'/git/refs/heads/'+G.branch,{method:'PATCH',body:JSON.stringify({sha:cm.sha})});break}catch(e){if(e.status!==422||n>=3)throw e;await new Promise(r=>setTimeout(r,1500))}}
+  return 'ok'}
+/* espera a que GitHub publique la versión nueva y recarga */
+async function upWait(av){const t0=Date.now();const bar=document.querySelector('.upd-ban')||el('div','upd-ban');bar.innerHTML='';bar.append(el('span',null,'Publicando la versión nueva… (1–2 min)'));document.body.appendChild(bar);
+  while(Date.now()-t0<240000){await new Promise(r=>setTimeout(r,8000));try{const r=await fetch('data/meta.json?t='+Date.now(),{cache:'no-store'});const m=await r.json();
+      if(m.av===av){const r2=await fetch('index.html?v='+av+'&t='+Date.now(),{cache:'no-store'});const h=await r2.text();if(h.includes(av)){try{sessionStorage.removeItem('pi-upd:'+av)}catch(e){}updGo(av);return}}}catch(e){}}
+  bar.innerHTML='';bar.append(el('span',null,'Subida hecha. Pulsa «Actualizar» en un par de minutos.'));setTimeout(()=>bar.remove(),8000)}
+function upPick(){const inp=el('input');inp.type='file';inp.accept='.pimob,application/json,application/octet-stream,*/*';inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;mtoast('Leyendo la actualización…',3000);
+    try{const pkg=JSON.parse(await f.text());const r=await upInstall(pkg);
+      if(r==='same'){mtoast('Ya tienes esta versión publicada');if(pkg.av!==PI_APPV)updGo(pkg.av);return}
+      mtoast('Actualización subida: se instalará sola en 1–2 minutos',5000);upWait(pkg.av)}
+    catch(e){mtoast('No se pudo instalar: '+(e.message||e),7000)}};
+  inp.click()}
+{const _m=more;more=function(v){_m(v);const L=v.querySelector('.list');if(!L)return;
+  const r=el('button','row');const tx=el('div','tx');tx.append(el('b',null,'Instalar actualización desde un archivo'),el('small',null,'El archivo «PokeIndex-movil-….pimob» que te paso. No hace falta el ordenador y no toca tus datos'));r.appendChild(tx);r.onclick=()=>upPick();
+  const first=L.querySelector('.row');if(first&&first.nextSibling)L.insertBefore(r,first.nextSibling);else L.appendChild(r);
+  if(PI_MV){const d=new Date(PI_MV*1000);v.appendChild(el('div','foot','App móvil · versión del '+d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})))}}}
 
 /* ---------- arranque ---------- */
 (async()=>{try{META=await getMeta()}catch(e){$('#perr').textContent=e.message;$('#lf').classList.add('hide');return}
