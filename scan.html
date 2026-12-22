@@ -52,6 +52,17 @@ button{font:inherit;cursor:pointer}
 .cmq b{display:block;font-size:22px;letter-spacing:.04em;margin-top:2px}
 .yn{display:flex;gap:10px;width:100%;align-items:stretch}.yn .btn{flex:0 0 38%;height:auto;min-height:54px;white-space:normal;line-height:1.2}.yn .big{flex:1;margin:0}
 #ask{margin-bottom:96px}
+#cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam .cam-fr{position:absolute;left:0;right:0;top:0;bottom:120px;display:grid;place-items:center;pointer-events:none}
+#cam .cam-fr i{width:min(84vw,calc((100vh - 170px)*.716));aspect-ratio:63/88;border:3px solid #FFCB05;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+#cam .cam-fr span{position:absolute;bottom:10px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 3px #000}
+#cam .cam-bar{position:absolute;left:0;right:0;bottom:0;height:120px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-around;background:rgba(0,0,0,.55)}
+#cam .cam-shot{width:74px;height:74px;border-radius:50%;border:4px solid #fff;background:transparent;display:grid;place-items:center}
+#cam .cam-shot i{width:58px;height:58px;border-radius:50%;background:#FFCB05}
+#cam .cam-x,#cam .cam-g{min-width:64px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:#fff;font-weight:700;font-size:15px}
+#cam.flash::after{content:'';position:absolute;inset:0;background:#fff;animation:camf .25s ease-out forwards}
+@keyframes camf{from{opacity:.9}to{opacity:0}}
 </style><style>/* v251 · dentro de la app, el escáner con el estilo de PokeIndex */
 html.in-app,html.in-app body{background:#0b0c10;font-family:'Plus Jakarta Sans','Manrope',system-ui,sans-serif}
 html.in-app body{padding-top:6px}
@@ -159,9 +170,27 @@ function drawStatus(){const b=BINDERS.find(x=>x.id===$('binder').value),v=b&&b.k
 
 /* ---------- foto y recuadro ---------- */
 let IMG=null,BOX=LS.get('pi-box',{x:.02,y:.86,w:.5,h:.11});
-$('shot').onclick=()=>$('fCam').click();$('gal').onclick=()=>$('fGal').click();
+/* ---------- cámara dentro del escáner (abre la cámara del móvil al pulsar «Escanear carta») ---------- */
+let CAM=null;
+function camStop(){try{CAM&&CAM.getTracks().forEach(t=>t.stop())}catch(e){}CAM=null;const o=document.getElementById('cam');if(o)o.remove()}
+async function camStart(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('fCam').click();return}
+  const o=document.createElement('div');o.id='cam';o.innerHTML='<video playsinline muted autoplay></video><div class="cam-fr"><i></i><span>Encaja la carta en el marco</span></div><div class="cam-bar"><button type="button" class="cam-x" aria-label="Cancelar">✕</button><button type="button" class="cam-shot" aria-label="Hacer la foto"><i></i></button><button type="button" class="cam-g">Galería</button></div>';
+  document.body.appendChild(o);const v=o.querySelector('video');
+  o.querySelector('.cam-x').onclick=camStop;o.querySelector('.cam-g').onclick=()=>{camStop();$('fGal').click()};
+  try{CAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}},audio:false});v.srcObject=CAM;await v.play()}
+  catch(e){camStop();toast('No puedo abrir la cámara aquí: te abro la del sistema.','err');$('fCam').click();return}
+  try{const tr=CAM.getVideoTracks()[0];const cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.focusMode&&cap.focusMode.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch(e){}
+  o.querySelector('.cam-shot').onclick=()=>{const vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
+    /* recorta lo que hay dentro del marco (como si la carta llenara la foto) */
+    const vr=v.getBoundingClientRect(),fr=o.querySelector('.cam-fr i').getBoundingClientRect();const sc=Math.max(vr.width/vw,vr.height/vh);
+    const ox=(vr.width-vw*sc)/2,oy=(vr.height-vh*sc)/2;let sx=(fr.left-vr.left-ox)/sc,sy=(fr.top-vr.top-oy)/sc,sw=fr.width/sc,sh=fr.height/sc;
+    const pad=.04;sx-=sw*pad;sy-=sh*pad;sw*=1+2*pad;sh*=1+2*pad;sx=Math.max(0,sx);sy=Math.max(0,sy);sw=Math.min(vw-sx,sw);sh=Math.min(vh-sy,sh);
+    const c=document.createElement('canvas');c.width=Math.round(sw);c.height=Math.round(sh);c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
+    o.classList.add('flash');c.toBlob(b=>{camStop();if(b)loadPhoto(b)},'image/jpeg',.95)}}
+addEventListener('pagehide',camStop);document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM){camStop()}});
+$('shot').onclick=camStart;$('gal').onclick=()=>$('fGal').click();
 $('fCam').onchange=$('fGal').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadPhoto(f)};
-$('again').onclick=()=>$('fCam').click();
+$('again').onclick=camStart;
 async function loadPhoto(f){const bmp=await createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>null);
   let im=bmp;if(!im){im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}
   const W=im.width,H=im.height,s=Math.min(1,2400/Math.max(W,H));const c=document.createElement('canvas');c.width=Math.round(W*s);c.height=Math.round(H*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);IMG=c;
