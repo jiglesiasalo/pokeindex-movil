@@ -48,6 +48,10 @@ button{font:inherit;cursor:pointer}
 .ja{font-size:12px;color:var(--mut);margin-top:4px}
 [hidden]{display:none!important}
 .nores{padding:10px 12px;border-radius:12px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.3);font-size:13px;margin-top:10px}
+.cmq{display:flex;align-items:flex-end;gap:10px;justify-content:space-between;margin:6px 0 4px}
+.cmq b{display:block;font-size:22px;letter-spacing:.04em;margin-top:2px}
+.yn{display:flex;gap:10px;width:100%;align-items:stretch}.yn .btn{flex:0 0 38%;height:auto;min-height:54px;white-space:normal;line-height:1.2}.yn .big{flex:1;margin:0}
+#ask{margin-bottom:96px}
 </style><style>/* v251 · dentro de la app, el escáner con el estilo de PokeIndex */
 html.in-app,html.in-app body{background:#0b0c10;font-family:'Plus Jakarta Sans','Manrope',system-ui,sans-serif}
 html.in-app body{padding-top:6px}
@@ -87,7 +91,9 @@ html.in-app .big:active,html.in-app .btn:active{transform:scale(.97)}
 </section>
 
 <section class="card" id="result" hidden>
-  <h3>2 · Carta</h3>
+  <h3>2 · Revísala en CardMarket</h3>
+  <div class="cmq"><div><label>Código leído</label><b id="cmCode">—</b></div><button class="btn gold" id="cmGo" type="button">Ver en CardMarket</button></div>
+  <p class="hint" id="cmHint">Te la abro en CardMarket buscando solo el código. Si no es la carta, corrige el código o el número aquí abajo y vuelve a pulsar «Ver en CardMarket».</p>
   <div class="chips" id="chips"></div>
   <div class="row3"><div><label>Código</label><input id="code" autocapitalize="off" autocomplete="off" placeholder="s8b"></div>
   <div><label>Número</label><input id="num" autocapitalize="characters" autocomplete="off" placeholder="189/184"></div>
@@ -103,7 +109,12 @@ html.in-app .big:active,html.in-app .btn:active{transform:scale(.97)}
   <label>Precio de compra (€)</label><input id="buy" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Opcional">
 </section>
 
-<div class="send" id="sendBar" hidden><button class="big" id="send" type="button">Enviar</button></div>
+<section class="card" id="ask" hidden>
+  <h3>3 · ¿La añado al binder?</h3>
+  <div id="askDest"></div>
+  <p class="hint">Llegará al binder la próxima vez que abras PokeIndex en el ordenador.</p>
+</section>
+<div class="send" id="sendBar" hidden><div class="yn"><button class="btn" id="no" type="button">No, no la añado</button><button class="big" id="send" type="button">Sí, añadir al binder</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -177,14 +188,14 @@ function variants(){const sx=BOX.x*IMG.width,sy=BOX.y*IMG.height,sw=BOX.w*IMG.wi
 let SCAN={nums:[],codes:[]};
 async function readCode(){const b=$('read');b.disabled=true;b.innerHTML='<span class="spin"></span> Leyendo…';
   try{if(!OCRW)b.innerHTML='<span class="spin"></span> Preparando el lector (solo la 1.ª vez)…';const texts=await ocrLocal(variants());b.innerHTML='<span class="spin"></span> Buscando…';
-    SCAN=parse(texts);showResult();await find()}
+    SCAN=parse(texts);showResult();cmSync();if(cmText())cmOpen();else toast('No he leído el código: escríbelo abajo y pulsa «Ver en CardMarket».','err');await find();cmSync()}
   catch(e){toast('No se pudo leer: '+(e.message||e),'err')}finally{b.disabled=false;b.textContent='Leer código'}}
 $('read').onclick=readCode;
 function parse(texts){const nums={},codes={};const all=texts.join('\n');
   for(const m of all.matchAll(/([A-Z]{0,2}\d{1,3})\s?\/\s?((?:[A-Z]{1,3}-?P)|[A-Z]{0,2}\d{2,3})/gi)){const k=(m[1]+'/'+m[2]).toUpperCase();nums[k]=(nums[k]||0)+1}
   for(const m of all.matchAll(/(?:^|[^A-Za-z0-9])([A-Za-z]{1,3}\d{1,2}[A-Za-z]{0,2}|[A-Z]{2,3}-P|[A-Z]{3})(?=$|[^A-Za-z0-9])/g)){const t=m[1];if(/^\d/.test(t))continue;codes[t]=(codes[t]||0)+1}
   const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);return{nums:top(nums),codes:top(codes)}}
-function showResult(){$('result').hidden=false;$('sendBar').hidden=false;const ch=$('chips');ch.innerHTML='';
+function showResult(){$('result').hidden=false;$('ask').hidden=false;$('sendBar').hidden=false;const ch=$('chips');ch.innerHTML='';
   const n=SCAN.nums[0]||'',c=pickCode();$('num').value=n;$('code').value=c||'';
   if(/^[A-Z]{3}$/.test(c||''))$('lang').value='en';
   const add=(t,ok)=>{const s=document.createElement('span');s.className='chip'+(ok?' ok':'');s.textContent=t;ch.appendChild(s)};
@@ -243,12 +254,24 @@ async function toEn(ja){let s=String(ja||'').trim();if(!s||!/[぀-ヿ一-鿿]/.t
   const sfx=suf?(suf==='EX'?' ex':' '+suf):'';return(pre+map[s]+form+sfx).replace(/\s+/g,' ').trim()+(owner?' de '+owner:'')}
 async function choose(i){const c=CANDS[i];if(!c)return;SEL=c;[...$('cands').children].forEach((x,k)=>x.classList.toggle('on',k===i));$('nores').hidden=true;
   $('lang').value=c.lang;let nm=c.name;if(c.lang==='ja'){const e=await toEn(c.name);if(e)nm=e}
-  const printed=c.lang==='en'?(c.abbr||c.setId):(/-P$/i.test(c.setId)?c.setId:c.setId.replace(/^[A-Z]+(?=\d)/,m=>m.toLowerCase()));$('code').value=printed;
+  const printed=c.lang==='en'?(c.abbr||c.setId):(/-P$/i.test(c.setId)?c.setId:c.setId.replace(/^[A-Z]+(?=\d)/,m=>m.toLowerCase()));$('code').value=printed;try{cmSync()}catch(e){}
   $('name').value=`${nm} (${printed} ${c.localId})`;$('jaName').textContent=c.lang==='ja'?`TCGdex: ${c.name} · ${c.setName}`:`TCGdex: ${c.setName}`}
 
 /* ---------- imagen alternativa desde Google ---------- */
 $('google').onclick=()=>{const q=($('name').value||'').replace(/[()]/g,' ')+' pokemon card';window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q.trim()),'_blank')};
 $('imgUrl').oninput=()=>{const u=$('imgUrl').value.trim(),p=$('prev');if(/^https?:\/\//.test(u)){p.src=u;p.style.display='block'}else p.style.display='none'};
+
+/* ---------- CardMarket con el código (lo revisas tú) ---------- */
+function cmText(){const c=$('code').value.trim(),n=($('num').value.split('/')[0]||'').trim();return [c,n].filter(Boolean).join(' ')}
+function cmUrl(){return 'https://www.cardmarket.com/es/Pokemon/Products/Search?searchString='+encodeURIComponent(cmText())}
+function cmSync(){$('cmCode').textContent=cmText()||'—'}
+function cmOpen(){const t=cmText();if(!t){toast('Escribe el código o el número de la carta.','err');return}const u=cmUrl();
+  try{const A=(window.parent&&window.parent.PokeIndexApp)||window.PokeIndexApp;if(A&&A.openTab){A.openTab(u);return}}catch(e){}
+  const w=window.open(u,'_blank','noopener');if(!w)location.href=u}
+$('cmGo').onclick=cmOpen;$('code').addEventListener('input',cmSync);$('num').addEventListener('input',cmSync);
+$('no').onclick=()=>{toast('Vale, no la añado.','ok');resetAll()};
+/* el destino (binder y dónde) va en la pregunta final */
+(function(){const c=$('cfg');if(!c)return;const row=c.querySelector('.row');if(row)$('askDest').appendChild(row);c.remove()})();
 
 /* ---------- enviar ---------- */
 $('send').onclick=async()=>{const name=$('name').value.trim();if(!name){toast('Escribe el nombre de la carta.','err');$('name').focus();return}
@@ -263,9 +286,9 @@ $('send').onclick=async()=>{const name=$('name').value.trim();if(!name){toast('E
     const r=await fetch(`https://api.github.com/repos/${GH.login}/${GH.repo}/contents/${path}`,{method:'PUT',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'Carta escaneada',content:b64e(enc),branch:GH.branch})});
     if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||r.status)}
     const bn=(BINDERS.find(x=>x.id===binderId)||{}).name||'';toast(`✓ «${name}» enviada a ${bn}. Llegará al abrir PokeIndex en el PC.`,'ok');try{if(window.parent!==window)window.parent.postMessage({t:'pi-scan-sent',binder:binderId,name},location.origin)}catch(e){}resetAll()}
-  catch(e){toast('No se pudo enviar: '+(e.message||e),'err')}finally{b.disabled=false;b.textContent='Enviar'}};
+  catch(e){toast('No se pudo enviar: '+(e.message||e),'err')}finally{b.disabled=false;b.textContent='Sí, añadir al binder'}};
 function resetAll(){IMG=null;SEL=null;CANDS=[];['name','buy','imgUrl','code','num'].forEach(id=>$(id).value='');$('prev').style.display='none';$('jaName').textContent='';
-  $('photo').hidden=true;$('result').hidden=true;$('sendBar').hidden=true;$('start').hidden=false;window.scrollTo(0,0)}
+  $('photo').hidden=true;$('result').hidden=true;$('ask').hidden=true;$('sendBar').hidden=true;$('cmCode').textContent='—';$('start').hidden=false;window.scrollTo(0,0)}
 
 ping().then(ok=>{if(ok)loadBinders()});
 sets('ja').then(L=>{SETS._jaIds=L.map(s=>s.id.toLowerCase())}).catch(()=>{});species().catch(()=>{});
